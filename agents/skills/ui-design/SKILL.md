@@ -1,11 +1,11 @@
 ---
 name: ui-design
 description: Base rules for the visual design of user interfaces. Use when you design, build, style, or review a web page, app screen, component, form, landing page, or dashboard layout, in any stack (HTML/CSS, Tailwind, React, Vue, Svelte, Flutter, native). Covers the design process, visual hierarchy, spacing and sizing scales, typography, color palettes, depth and shadows, images, and finishing touches. For charts and data visuals, use it together with the data-storytelling skill.
+metadata:
+  sources: '"Refactoring UI" by Adam Wathan and Steve Schoger'
 ---
 
 # UI design
-
-Sources: *Refactoring UI* (Adam Wathan and Steve Schoger).
 
 These rules give a developer concrete tactics to make an interface look designed without artistic talent. The base idea: most "good looks" come from hierarchy, spacing, and a fixed system of values, not from decoration.
 
