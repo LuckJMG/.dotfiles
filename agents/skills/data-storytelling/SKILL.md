@@ -1,11 +1,13 @@
 ---
 name: data-storytelling
-description: Rules to communicate with data, based on "Storytelling with Data" by Cole Nussbaumer Knaflic. Use when you make or review a chart, graph, table, slide, slide deck, dashboard, or report that shows data to an audience. Covers context, choice of visual, clutter, focus of attention, design, and story structure. Use it together with plotting code in any tool (matplotlib, plotly, ggplot, Excel, D3, and others).
+description: Base rules to communicate with data. Use when you make or review a chart, graph, table, slide, slide deck, dashboard, or report that shows data to an audience. Covers context, choice of visual, clutter, focus of attention, design, and story structure. Use it together with plotting code in any tool (matplotlib, plotly, ggplot, Excel, D3, and others).
 ---
 
 # Data storytelling
 
-These rules come from *Storytelling with Data* (Cole Nussbaumer Knaflic). They apply to explanatory visuals: a visual that tells an audience one specific thing. They do not apply to exploratory analysis, where you look at data to find what is interesting.
+Sources: *Storytelling with Data* (Cole Nussbaumer Knaflic).
+
+These rules apply to explanatory visuals: a visual that tells an audience one specific thing. They do not apply to exploratory analysis, where you look at data to find what is interesting.
 
 Do the six steps in order. Do not start with the tool or the chart type.
 
