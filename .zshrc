@@ -42,7 +42,6 @@ source ~/.config/zsh/znap/znap.zsh
 
 znap prompt sindresorhus/pure
 znap source zsh-users/zsh-autosuggestions
-export _ZO_DOCTOR=0
 eval "$(zoxide init --cmd cd zsh)"
 
 znap eval fzf "fzf --zsh"
