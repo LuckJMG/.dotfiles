@@ -28,19 +28,27 @@ Personal development environment configuration for Linux.
 - [tealdeer](https://github.com/tealdeer-rs/tealdeer): Very fast implementation of tldr in Rust.
 - [zoxide](https://github.com/ajeetdsouza/zoxide): A smarter cd command.
 
+## Agent Instructions
+
+`agents/AGENTS.md` sets the default behavior of every agent on this machine. It is based on these sources:
+
+- [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish): ASD-STE100 style for chat and for text that agents read.
+- [ponytail](https://github.com/DietrichGebert/ponytail): Lazy senior developer style for code.
+- [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/): Keep the behavior of a code unit visible in that unit.
+- [Don't Write Comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA): When to write a comment.
+- [Git Commit Best Practices](https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf60): Commit practices.
+- [Conventional Commits](https://www.conventionalcommits.org/): Default format for commit messages.
+- [Conventional Branch](https://conventionalbranch.org/): Default format for branch names.
+
 ## Agent Skills
 
 Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and Antigravity.
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
-- `data-storytelling`: Rules to communicate with data, based on "Storytelling with Data".
+- `data-visualization`: Rules for charts, tables, slides, and dashboards that show data to an audience.
 - `document-writing`: Writing rules for finished documents such as reports, essays, and theses.
-- `git-commit`: Commit with conventional commit messages and intelligent staging.
-- `just`: Reference for the `just` command runner.
 - `orthodox-cpp`: Write and review code in Orthodox C++, a minimal subset of C++.
-- `ponytail`: Force the laziest solution that works: simplest, shortest, most minimal.
 - `project-docs`: Write project docs from [The Good Docs Project](https://gitlab.com/tgdp/templates) templates (git submodule).
-- `simple-english`: Write technical text with the ASD-STE100 Simplified Technical English rules.
 
 ## Installation
 
