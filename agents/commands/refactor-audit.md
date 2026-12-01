@@ -23,6 +23,7 @@ Look for structural smells and locality of behaviour (LoB) problems.
 - **Scattered logic**: one concept spread across files with no clear owner.
 - **Middle-man wrapper**: a function or class that only delegates.
 - **Awkward data shape**: parallel arrays, mutable globals, or more than four positional parameters.
+- **Explanatory comment**: a comment says what the code does, and a named constant, variable, function, or type can show it instead. Comments that give a reason or a source are not smells.
 
 ### LoB smells
 
@@ -36,22 +37,22 @@ Do not confuse LoB with inlining complex implementation details. The call or bin
 
 ## Skip
 
-- Correctness bugs. Route them to a code review.
-- Security holes. Route them to a security review.
+- Correctness bugs. They belong in a code review.
+- Security holes. They belong in a security review.
 - Performance problems.
 - Style preferences with no structural payoff.
 - Deliberate verbosity in tests. Flag test helpers only if they are duplicated across test files.
 
 ## Groups
 
-Number the groups in the order of this table.
+Number the groups in the order of this table. Inside a group, put first the finding that removes the most complexity.
 
 | Tag | What it covers |
 |-----|----------------|
 | `extract` | Pull a function, class, or module out of a too-large unit |
 | `inline` | Remove an unnecessary indirection |
 | `move` | Move code to a better home (feature envy, scattered logic) |
-| `rename` | Replace an unclear name |
+| `rename` | Replace an unclear name, or a comment that a name can replace |
 | `simplify` | Flatten conditionals, use guard clauses, replace loops with pipelines |
 | `dedupe` | Merge three or more duplicate blocks into one location |
 | `reorganize-data` | Primitive obsession, parallel arrays, type codes |
@@ -88,5 +89,9 @@ No findings: `Lean and local. Ship.`
 - The change must keep the behavior the same.
 
 ## Summary
+
+None.
+
+## Extra files
 
 None.
