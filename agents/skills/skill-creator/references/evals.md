@@ -39,7 +39,7 @@ Keep results outside the skill folder:
 <skill>-workspace/iteration-1/benchmark.json
 ```
 
-Record `total_tokens` and `duration_ms` of each run in `timing.json`. In Claude Code, the subagent completion notification gives these values, and nothing else stores them.
+Record `total_tokens` and `duration_ms` of each run in `timing.json`. Take these values from the agent harness, for example a subagent completion notice or a usage log. Save them at once, because the harness often does not keep them.
 
 ## 3. Add assertions and grade
 

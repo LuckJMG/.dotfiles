@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Create, rewrite, review, or improve an Agent Skill (a folder with a SKILL.md file) by the Agent Skills specification and its best practices. Use when the user asks to make a skill, turn a book, document, workflow, or conversation into a skill, fix a skill that does not trigger or gives bad results, or write or tune a skill description. Use it even if the user says "agent instructions as a skill" or "teach the agent to do X every time" without the word SKILL.md. Do not use it to run an existing skill or to edit AGENTS.md or CLAUDE.md.
+description: Create, rewrite, review, or improve an Agent Skill (a folder with a SKILL.md file) by the Agent Skills specification and its best practices. Use when the user asks to make a skill, turn a book, document, workflow, or conversation into a skill, fix a skill that does not trigger or gives bad results, write or tune a skill description, or decide whether a workflow must be a skill or a command. Use it even if the user says "agent instructions as a skill" or "teach the agent to do X every time" without the word SKILL.md. Do not use it to run an existing skill or to edit AGENTS.md or CLAUDE.md.
 metadata:
   sources: 'Agent Skills specification and skill-creation guides, https://github.com/agentskills/agentskills'
 ---
@@ -47,7 +47,20 @@ A skill is like a function: one coherent unit of work.
 - Too narrow: several skills load for one task and can conflict.
 - Too broad: the skill does not activate precisely.
 
-Before you make a new skill, look at the existing skills: the skill list in your context and the skills folders. If one covers part of the scope, extend it or point to it. Do not duplicate it. If you cannot change the overlapping skill, state the boundary in both descriptions or in the new one.
+Before you make a new skill, look at the existing skills: the skill list in your context and the skills folders. If one covers part of the scope, extend it. Do not duplicate it. If you cannot change the overlapping skill, narrow the new skill so that the two do not overlap.
+
+Then decide whether the work is a skill or a command. A command is a saved prompt that the user starts by name, for example a slash command.
+
+| Make a skill when | Make a command when |
+|---|---|
+| The agent must apply the knowledge whenever a matching task comes up, also when the user does not ask for it | The work runs only when the user starts it |
+| It holds rules, a style, or domain knowledge | It holds a workflow that acts at once, such as an audit, a report build, or a file update |
+| It needs bundled `scripts/`, `references/`, or `assets/` | It fits in one file |
+| It must work in several agents | It is for an agent that supports commands |
+
+A task that the user asks for in plain words, such as "prepare interview questions", still needs a skill, because the agent must find the knowledge without a command name. If the agent does not support commands, make a skill.
+
+If both apply, put the knowledge in a skill and keep the command short: the command starts the workflow and loads the skill. Write a command with the same rules as a skill: a precise description, a self-contained body for the agent, and a test with a real task (step 7). Skip the rules for `name`, folders, and the validator, because a command is one file in the format of its agent.
 
 ### 3. Write the frontmatter
 
@@ -70,7 +83,7 @@ description: Extract text and tables from PDF files, fill PDF forms, and merge P
 - Say what the skill does and when to use it. Use imperative phrasing: "Use when…", not "This skill does…".
 - Describe the user's intent, not the implementation.
 - Be pushy. List contexts where the user does not name the domain directly.
-- If a neighbor skill or task is close, say what the skill does not cover.
+- If a close task is out of scope, say which task the skill does not cover. Name the task, not another skill.
 - Agents often skip skills for simple one-step tasks. Aim the description at tasks that need special knowledge.
 
 Optional fields. Do not add other top-level fields, because the validator rejects them:
@@ -91,6 +104,8 @@ There is no required format. Apply these rules:
 - **Teach procedures, not answers.** Write a method that works for the class of tasks, not the answer for one instance. Specific details (formats, constraints, commands) are fine inside the method.
 - **Match control to fragility.** If many approaches are valid, describe the goal and explain why. If the operation is fragile or destructive, give the exact command and say "Do not change the command".
 - **Explain the why.** "Do X, because Y causes Z" works better than "ALWAYS do X".
+- **Make it self-contained.** Any user must be able to copy the skill alone into their agent and workflow, and it must work. Do not mention the setup of the author: personal paths, machine names, or private commands. Do not mention other skills, by name or by job. Each skill must work alone, whether or not other skills are installed.
+- **Write for the agent, not a human.** For each line, ask: "Can an agent act on this?" Delete advice that only a person can follow, such as warnings about a design tool, "adjust by eye", or "hire a professional". If the rule still applies to an agent, keep the rule and drop the human framing.
 - **Aim for moderate detail.** A short stepwise procedure with one working example beats exhaustive rules. Leave rare edge cases to the agent's judgment.
 
 Use these patterns where they fit:
@@ -148,10 +163,7 @@ For a deeper loop, use the reference files:
 
 ### 8. Install
 
-Put the skill folder where the agent discovers skills. Common locations:
-
-- Project: `.agents/skills/<name>/` or `.claude/skills/<name>/`
-- User: `~/.claude/skills/<name>/` or the skills folder of the agent
+Put the skill folder where the agent discovers skills. Read the documentation of the agent to find the folder, for example `.agents/skills/<name>/` in a project.
 
 If the project or the user has a convention (in `AGENTS.md` or a link script), follow it. After you install the skill, make sure that the agent lists it.
 

@@ -43,7 +43,7 @@ Run it in a loop over the queries in a script. 20 queries × 3 runs = 60 runs, s
 ## 4. Revise
 
 - Should-trigger failures: the description is too narrow. Add the general context where the skill helps.
-- Should-not-trigger failures: the description is too broad. Say what the skill does not do, or where the boundary with a neighbor skill is.
+- Should-not-trigger failures: the description is too broad. Say which close tasks the skill does not cover.
 - Do not copy keywords from failed queries. Find the general category that they belong to. Copied keywords overfit.
 - If several revisions do not help, try a different structure for the description, not small edits.
 - Make sure that the description stays under 1024 characters.
