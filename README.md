@@ -46,9 +46,21 @@ Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and 
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
 - `data-visualization`: Rules for charts, tables, slides, and dashboards that show data to an audience.
+- `delegate`: Split work across subagents and choose the model and effort of each one.
 - `document-writing`: Writing rules for finished documents such as reports, essays, and theses.
 - `orthodox-cpp`: Write and review code in Orthodox C++, a minimal subset of C++.
 - `project-docs`: Write project docs from [The Good Docs Project](https://gitlab.com/tgdp/templates) templates (git submodule).
+- `skill-creator`: Create and review skills by the [Agent Skills](https://agentskills.io) specification, and decide between a skill and a command.
+- `ui-design`: Visual design rules for user interfaces, based on "Refactoring UI".
+
+## Agent Commands
+
+Commands live in `agents/commands/` and are linked only into Claude. Run each one with its name after a slash.
+
+- `analytical-report`: Write an analytical report that answers one question with data, and build it as a PDF.
+- `overengineering-audit`: Find over-engineered code, report what to cut, and apply the approved cuts.
+- `refactor-audit`: Find structural and locality of behaviour problems, report them, and apply the approved fixes.
+- `update-agentsmd`: Update an AGENTS.md so that it keeps only the context that the code does not show.
 
 ## Installation
 
