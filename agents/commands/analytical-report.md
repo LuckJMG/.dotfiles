@@ -67,7 +67,12 @@ Figures and tables:
 - Write the chart title as a sentence with the conclusion. Write the caption as what the chart measures, with its units.
 - In the body, show data as a chart that tells what its data table tells. Put the data table in the appendix, and refer to it below the chart: "The values are in appendix 2.1". Keep in the body only tables of text, such as the variable list or the feedback table.
 - Put code, logs, and long listings in the appendix, unless they are the subject of the report. In the body, describe what the code does in one sentence and refer to the appendix.
-- Put each figure and table directly after the first paragraph that mentions it, never before that paragraph and never inside a paragraph. The reading flow has priority over a full page: if the float does not fit in the rest of the page, let it move to the next page and leave white space. Do not move text around it. In LaTeX, use the placement `[H]` of the `float` package, for every figure and table.
+- Put each figure and table next to the first paragraph that mentions it, never before that paragraph and never inside a paragraph. The reading flow has priority over a full page. Choose the first layout that keeps the float on the same page as its paragraph:
+  1. Full width, directly after the paragraph, if it fits in the rest of the page. In LaTeX, use `[H]` of the `float` package.
+  2. Beside the paragraph, with the text around it, if the chart stays readable at about half the text width: a bar chart with few bars, a small line chart, a short table. In LaTeX, put `\begin{wrapfigure}{r}{0.45\textwidth}` of the `wrapfig` package directly before the paragraph. The paragraph must be at least as tall as the figure, with no list or heading next to it.
+  3. Side by side, if two charts or a chart and a table belong to the same paragraph. Put them in one figure, in two `minipage` blocks of `0.48\textwidth`, with one caption each.
+  4. Smaller, if a lower height keeps all labels readable. Export the chart again with the new size. Do not scale the image, because that shrinks its text.
+  5. On the next page, directly after the page break, if no other layout fits. Accept the white space, and do not move text around the float.
 - Give each entity one name and one color in every table, figure, and paragraph.
 
 Decisions and claims:
@@ -114,7 +119,7 @@ Use this preamble for a LaTeX report. Change only the values in `\newcommand` an
 \setsansfont{TeX Gyre Heros}
 \setmonofont{Latin Modern Mono}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel} % es-tabla: "Tabla", not "Cuadro"
-\usepackage{amsmath,graphicx,booktabs,colortbl,xcolor,array,enumitem,csquotes,float}
+\usepackage{amsmath,graphicx,booktabs,colortbl,xcolor,array,enumitem,csquotes,float,wrapfig}
 \usepackage{fancyhdr,titlesec,tocloft,etoolbox}
 \usepackage[font=small,labelsep=colon]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -181,6 +186,6 @@ The title names the object of the report, for example "Report on External Adviso
 
 1. Build the PDF. For LaTeX, first make sure that the fonts of the preamble exist, for example with `fc-list | grep -i "gyre"`. If a font is missing, use a font of the same kind that exists. Then run `latexmk -xelatex -interaction=nonstopmode <file>.tex`. If the build fails, read the log, fix the first error, and build again.
 2. Read the log for overfull boxes and missing references, and fix them.
-3. Render each page to an image, for example with `pdftoppm -r 60 -png`, and inspect the images. Look for clipped or overlapping text, tables wider than the margins, empty pages, and a section that does not start on a new page. Make sure that each figure and table comes directly after the paragraph that first mentions it. If a float leaves more than half a page empty, make the float smaller, or move it to the end of the next paragraph if that paragraph still discusses it.
+3. Render each page to an image, for example with `pdftoppm -r 60 -png`, and inspect the images. Look for clipped or overlapping text, tables wider than the margins, empty pages, and a section that does not start on a new page. Make sure that each figure and table comes directly after the paragraph that first mentions it. If a float leaves more than a third of a page empty, try the next layout of section 3. If a figure beside a paragraph overlaps a heading, a list, or the next page, use a full-width layout.
 4. Make sure that each number in the text matches the data or the outputs, and that the conclusion repeats the main idea word for word.
 5. Report the path of the PDF, the number of pages, and each fact that you left out because it was missing.
