@@ -41,13 +41,13 @@ Use this order. Remove a section or an item that does not apply, for example the
    7. A map of the report: which sections do what, and the tools used.
 4. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its number and its consequence: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason.
 5. Exploration. One section for each sub-question that leads to the model. If the authors dropped a part of the original question, give a section with the evidence for that choice.
-6. Built variables. If a variable does not come in the data, explain how the authors built it. Give the rules in order, the code if it is short, how the authors validated it, a summary table, and its limitation.
+6. Built variables. If a variable does not come in the data, explain how the authors built it. Give the rules in order, how the authors validated it, a summary chart, and its limitation. Put the code in the appendix.
 7. Model variables. Change the unit of analysis if the question needs it. Define each variable with a formula and the dimension of the question that it measures. Justify each discarded variable with a number, for example a correlation.
-8. Model. Explain why this family of models fits the problem. Give the preprocessing and its reason, how the method works in one paragraph, the criteria for each parameter in a table with the chosen value highlighted, and a comparison with a second method.
-9. Results. Give the rule that names each result, for example a group. Give a profile table with the defining value highlighted, then one list item for each result with its numbers. Report the quality of each result, and name the weakest one. Give concrete examples.
+8. Model. Explain why this family of models fits the problem. Give the preprocessing and its reason, how the method works in one paragraph, the criteria for each parameter in a chart with the chosen value highlighted, and a comparison with a second method.
+9. Results. Give the rule that names each result, for example a group. Give a profile chart with the defining value highlighted, then one list item for each result with its numbers. Report the quality of each result, and name the weakest one. Give concrete examples.
 10. Robustness. One subsection for each check. Give the number, what changes, and why. Close the open points from earlier sections here.
 11. Conclusion. Answer the question directly, with the main metrics. Say what distinguishes the results. Repeat the main idea. Give a numbered list of limitations and a numbered list of next steps.
-12. Appendix: the theory of each method (the formula, a "Where:" list for the symbols, how to read the value, and the library function that computes it), the design decisions for the charts, questions that an evaluator can ask with short answers, and reproducibility (the files, the order of execution, the random seeds, and the outputs).
+12. Appendix: the data tables behind the charts of the body, the code and other material that is not the subject of the report, the theory of each method (the formula, a "Where:" list for the symbols, how to read the value, and the library function that computes it), the design decisions for the charts, questions that an evaluator can ask with short answers, and reproducibility (the files, the order of execution, the random seeds, and the outputs).
 13. Bibliography. Include the data source and each method that the report cites, in APA style.
 
 ## 3. Apply the clarity rules
@@ -65,7 +65,9 @@ Figures and tables:
 - Before each figure or table, say what it shows. If a design choice is not obvious, give the reason, for example why only one element has color.
 - After each figure or table, write its reading in this order: the numbers, what they mean, the consequence for the next step. Connect the consequence with "so" or "for this reason".
 - Write the chart title as a sentence with the conclusion. Write the caption as what the chart measures, with its units.
-- Use a table when the reader needs exact values. Use a chart for a pattern.
+- In the body, show data as a chart that tells what its data table tells. Put the data table in the appendix, and refer to it below the chart: "The values are in appendix 2.1". Keep in the body only tables of text, such as the variable list or the feedback table.
+- Put code, logs, and long listings in the appendix, unless they are the subject of the report. In the body, describe what the code does in one sentence and refer to the appendix.
+- Put each figure and table directly after the first paragraph that mentions it, never before that paragraph and never inside a paragraph. The reading flow has priority over a full page: if the float does not fit in the rest of the page, let it move to the next page and leave white space. Do not move text around it. In LaTeX, use the placement `[H]` of the `float` package, for every figure and table.
 - Give each entity one name and one color in every table, figure, and paragraph.
 
 Decisions and claims:
@@ -112,7 +114,7 @@ Use this preamble for a LaTeX report. Change only the values in `\newcommand` an
 \setsansfont{TeX Gyre Heros}
 \setmonofont{Latin Modern Mono}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel} % es-tabla: "Tabla", not "Cuadro"
-\usepackage{amsmath,graphicx,booktabs,colortbl,xcolor,array,enumitem,csquotes}
+\usepackage{amsmath,graphicx,booktabs,colortbl,xcolor,array,enumitem,csquotes,float}
 \usepackage{fancyhdr,titlesec,tocloft,etoolbox}
 \usepackage[font=small,labelsep=colon]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -179,6 +181,6 @@ The title names the object of the report, for example "Report on External Adviso
 
 1. Build the PDF. For LaTeX, first make sure that the fonts of the preamble exist, for example with `fc-list | grep -i "gyre"`. If a font is missing, use a font of the same kind that exists. Then run `latexmk -xelatex -interaction=nonstopmode <file>.tex`. If the build fails, read the log, fix the first error, and build again.
 2. Read the log for overfull boxes and missing references, and fix them.
-3. Render each page to an image, for example with `pdftoppm -r 60 -png`, and inspect the images. Look for clipped or overlapping text, tables wider than the margins, figures far from their reference, empty pages, and a section that does not start on a new page.
+3. Render each page to an image, for example with `pdftoppm -r 60 -png`, and inspect the images. Look for clipped or overlapping text, tables wider than the margins, empty pages, and a section that does not start on a new page. Make sure that each figure and table comes directly after the paragraph that first mentions it. If a float leaves more than half a page empty, make the float smaller, or move it to the end of the next paragraph if that paragraph still discusses it.
 4. Make sure that each number in the text matches the data or the outputs, and that the conclusion repeats the main idea word for word.
 5. Report the path of the PDF, the number of pages, and each fact that you left out because it was missing.
