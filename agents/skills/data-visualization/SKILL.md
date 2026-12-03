@@ -2,7 +2,10 @@
 name: data-visualization
 description: Make or review charts, graphs, tables, slides, decks, dashboards, and reports that show data to an audience, so that the audience gets one clear message. Use when you write plotting code in any tool (matplotlib, seaborn, plotly, ggplot, Excel, D3, Vega), build a slide or report with numbers, or fix a chart or a table, also when the user only says "make this chart better", "visualize this data", "present these results", or "this graph is confusing". Covers context, choice of visual, clutter, focus of attention, design, and story structure. Do not use it for exploratory plots that only you read to find patterns.
 metadata:
-  sources: '"Storytelling with Data" by Cole Nussbaumer Knaflic; "Manual of Tabular Presentation" by Bruce L. Jenkinson (US Census Bureau, 1949); "The Design Philosophy of Great Tables" by Rich Iannone and Michael Chow (Posit, 2024)'
+  sources: |-
+    "Storytelling with Data" by Cole Nussbaumer Knaflic
+    "Manual of Tabular Presentation" by Bruce L. Jenkinson (US Census Bureau, 1949)
+    "The Design Philosophy of Great Tables" by Rich Iannone and Michael Chow (Posit, 2024)
 ---
 
 # Data visualization
