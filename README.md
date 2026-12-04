@@ -45,6 +45,7 @@ Personal development environment configuration for Linux.
 Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and Antigravity.
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
+- `coding-practices`: Design, debugging, testing, and refactoring rules for code that stays easy to change, based on "The Pragmatic Programmer".
 - `data-visualization`: Rules for charts, tables, slides, and dashboards that show data to an audience.
 - `delegate`: Split work across subagents and choose the model and effort of each one.
 - `document-writing`: Writing rules for finished documents such as reports, essays, and theses.
