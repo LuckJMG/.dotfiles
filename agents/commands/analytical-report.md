@@ -9,7 +9,7 @@ Input: $ARGUMENTS
 
 If the input is empty, use the analysis in the current folder: notebooks, scripts, data, and earlier drafts.
 
-Load the `formal-report` skill and follow it for the facts, the skeleton, the clarity rules, the placement of figures and tables, the visual style, and the build. The rules below add what a data analysis needs. If a rule here conflicts with the skill, follow the rule here.
+Load the `formal-report` skill and follow it for the facts, the skeleton, the clarity rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with the skill, follow the rule here.
 
 ## Facts of the data
 
@@ -22,7 +22,7 @@ Compute each number in the report from the data or take it from the outputs of t
 
 ## Body sections
 
-Replace the body of the skeleton with these sections, in this order:
+Replace the body of the skeleton with these sections, in this order. Keep only the sections that the question needs. For example, a descriptive question has no model, so drop sections 3 to 5 and the second method:
 
 1. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its number and its consequence: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason, with the label "**Cleaning decision.**".
 2. Exploration. One section for each sub-question that leads to the model.
@@ -36,7 +36,7 @@ In the abstract, also name the variables that the authors built. In the conclusi
 
 ## Metrics
 
-- Interpret each metric with a published threshold, and cite it. For example, a silhouette between 0.26 and 0.50 indicates a weak structure (Kaufman and Rousseeuw, 1990).
+- Interpret each metric with a published threshold, and cite it. For example, a silhouette between 0.26 and 0.50 indicates a weak structure (Kaufman and Rousseeuw, 1990). If you cannot check the threshold in a source, say in the text that it is unverified, because thresholds change between editions.
 - For a weak result, also say which check confirms it.
 - If the data does not explain a pattern, say so.
 

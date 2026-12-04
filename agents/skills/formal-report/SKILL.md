@@ -19,7 +19,7 @@ Get these facts from the user or from the sources: notes, files, code, earlier d
 - The order of the work.
 - The previous feedback, if the report follows a proposal or a draft.
 - The results, with their numbers.
-- For the title page and the running headers: the authors, the course code or the kind of report, the institution, and the date.
+- For the title page and the running headers: the authors, the course code or the kind of report, the institution, and the date. If one is missing, write a visible placeholder in brackets, such as "[Author]", and list it in the final reply.
 
 Take each number from the sources or compute it in code. Do not compute a number in your head.
 
