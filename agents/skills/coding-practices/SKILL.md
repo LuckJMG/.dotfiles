@@ -1,6 +1,6 @@
 ---
 name: coding-practices
-description: Design, write, debug, test, and refactor code so that it stays easy to change, by the practices of "The Pragmatic Programmer". Use when you write or change code in any language, fix a bug, write tests, refactor, review a diff, or design a module, class, function, API boundary, configuration, error handling, or concurrent code, also when the user only says "clean this up", "why does this fail", "make this testable", or "is this a good design". Covers easy-to-change design, duplication of knowledge, coupling, contracts, assertions, failing early, resources, data pipelines, inheritance, configuration, debugging, testing, refactoring, naming, algorithm cost, and security. Do not use it for the visual design of an interface or for project management.
+description: Design, write, debug, and refactor code so that it stays easy to change, by the practices of "The Pragmatic Programmer". Use when you write or change code in any language, fix a bug, refactor, review a diff, or design a module, class, function, API boundary, configuration, error handling, or concurrent code, also when the user only says "clean this up", "why does this fail", or "is this a good design". Covers easy-to-change design, duplication of knowledge, coupling, contracts, assertions, failing early, resources, data pipelines, inheritance, configuration, debugging, refactoring, naming, algorithm cost, and security. Do not use it for the visual design of an interface or for project management.
 metadata:
   sources: '"The Pragmatic Programmer", 20th Anniversary Edition, by David Thomas and Andrew Hunt (2019)'
 ---
@@ -74,17 +74,6 @@ If the code handles input from outside, authentication, secrets, files, shell co
 7. After the fix, search for the same mistake in other places, and keep the test.
 
 Do not program by coincidence. If you cannot explain why the code works, it works by luck. Rely only on documented behavior. Remove calls that you added by trial and error and that do nothing. A `+1` or `-1` patch usually hides a missing model, such as time zones (use UTC).
-
-## Testing
-
-- Write the test before or with the code. A test is the first caller of the code, and code that is hard to test is too coupled.
-- Test against the contract: rejected bad input, boundary values, and the guarantees over a range of input.
-- For a parser, a serializer, a sort, a merge, or money arithmetic, write property tests: length is kept, a round trip returns the input, the sum before equals the sum after. Copy each failing case from a property test into a normal unit test.
-- Turn each manual check (a REPL session, a debug print) into a kept test.
-- Cover states, not lines. `a / (a + b)` runs on every line in a test and still fails when `a + b` is 0.
-- To check that a test works, break the code on purpose and make sure that the test fails.
-- Keep all tests green. Do not depend on exact timestamps, pixel positions, or error wording.
-- Do not chase 100% coverage or write tests that only restate the code.
 
 ## Refactoring and cleanup
 
