@@ -89,7 +89,7 @@ Remove or reduce these defaults of the plotting tool, in this order:
 
 Keep these, because they are not clutter:
 
-- Units on each number: `$`, `%`, and thousands separators.
+- Units on each number: `$`, `%`, and thousands separators. Use the decimal mark and the thousands separator of the language of the visual: "2,9" and "2.464" in Spanish, "2.9" and "2,464" in English.
 - A chart title and axis titles (see step 5).
 
 Use the Gestalt principles to remove more elements:
@@ -114,7 +114,7 @@ Readers see preattentive attributes before they read: color, size, position, bol
 Method:
 
 1. Make everything grey first.
-2. Choose what the audience must see. Give only that element a strong color, more line thickness, a data marker, a data label, or bold text. For the single most important item, combine several of these.
+2. Choose what the audience must see. Give only that element a strong color, more line thickness, a data marker, a data label, or bold text. For the single most important item, combine several of these. If the message has two parts, for example a fall and a later rise, emphasize only the part that the title states, or make two charts.
 3. Make sure that the key point is the element with the most contrast. Count the elements that have a strong color, bold text, or a large size. If an element that is not the key point competes with it, make that element grey.
 
 Color rules:
@@ -149,7 +149,9 @@ Text explains what the visual cannot:
 - Write the conclusion in words. Two readers can take different conclusions from the same chart.
 - Use an action title on a slide or chart: "Estimated 2015 spending is above budget", not "2015 Budget".
 - Give the words in the title and the data that they name the same color, so that the reader connects them.
-- Annotate important points on the chart: the reason for a peak, an external event, a nuance.
+- Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
+- Put each label and annotation next to the data that it describes, without an arrow. If there is no space, shorten the text, move it, or delete it. Use a leader line only as a last resort: thin, grey, and with no arrowhead. Arrows add marks that compete with the data, and many arrows make a chart look like a diagram.
+- Make each number in a title or an annotation compare like with like: a month with a month, an average with an average, the same period length. A peak month against a yearly average exaggerates the change.
 - Put the data source and notes in a small grey footnote at the bottom.
 
 Keep it simple:
@@ -205,6 +207,7 @@ Before you deliver, make sure that each item is true:
 - [ ] No border, heavy gridlines, default markers, diagonal text, or legend that a direct label can replace.
 - [ ] Everything is grey except the one point of emphasis, and the key point has the most contrast.
 - [ ] Chart title (an action title where possible), axis titles, units, and source are present.
+- [ ] Two or three annotations at most, each next to its data, with no arrows.
 - [ ] Text is left-aligned and elements align on clean lines. Margins are empty.
 - [ ] Colors are consistent across all visuals and safe for colorblind readers.
 - [ ] Deck: the slide titles alone tell the story (horizontal logic). Each slide's title, text, and visual support one point (vertical logic).
