@@ -149,7 +149,7 @@ Text explains what the visual cannot:
 - Write the conclusion in words. Two readers can take different conclusions from the same chart.
 - Use an action title on a slide or chart: "Estimated 2015 spending is above budget", not "2015 Budget".
 - Give the words in the title and the data that they name the same color, so that the reader connects them.
-- Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
+- Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Leave a panel without an annotation if the event does not happen in it. The last month of the data is not an event. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
 - Put each label and annotation next to the data that it describes, without an arrow. If there is no space, shorten the text, move it, or delete it. Use a leader line only as a last resort: thin, grey, and with no arrowhead. Arrows add marks that compete with the data, and many arrows make a chart look like a diagram.
 - Make each number in a title or an annotation compare like with like: a month with a month, an average with an average, the same period length. A peak month against a yearly average exaggerates the change.
 - Put the data source and notes in a small grey footnote at the bottom.
@@ -157,6 +157,7 @@ Text explains what the visual cannot:
 Keep it simple:
 
 - Use simple words and short sentences. Define specialized terms, and spell out each acronym at first use.
+- The chart carries the message, and the text supports it. A data label is one value or a name of at most three words. An annotation has at most about ten words, in one or two lines. Delete the words that the chart already shows, such as a year on the axis or the unit in the subtitle.
 - Use one consistent, easy-to-read font.
 - Summarize when the audience does not need the detail. Move the detail to an appendix.
 - Round numbers to the precision that the audience needs.
@@ -192,6 +193,9 @@ Presentation versus document:
 
 - Highlight one line at a time and make the others grey.
 - Alternatively, split the lines into small charts. Stack them vertically with a shared x-axis to compare trends, or place them side by side with a shared y-axis to compare values.
+- Give all small charts the same y scale, because readers compare the height of the panels before they read the ticks. If the values differ so much that a shared scale flattens some panels, choose by the message:
+  - The message is about levels: keep the shared scale, or split the panels into two figures by magnitude.
+  - The message is about timing or shape, such as when payments stopped: plot each series as a percent of its own maximum, on one shared 0 to 100% scale. Put the real total in each panel title, and say "percent of its own maximum" in the subtitle.
 - Alternatively, combine the two: small charts, each with one highlighted line and the others grey. This is dense, so use it for a document, not a live talk.
 - Ask whether the audience needs all categories and all periods. Show less data if possible.
 
@@ -217,4 +221,22 @@ Before you deliver, make sure that each item is true:
 ## Gotchas
 
 - Numbers that you write in a title, an annotation, or a note are easy to get wrong. Compute each one in code from the data, and do not do the arithmetic in your head.
-- Text that fits in the code can be clipped or can overlap the data in the rendered image. After each render, look for cut titles, labels on top of lines, and labels that touch each other.
+- Text that fits in the code can be clipped or can overlap the data in the rendered image. After each render, look for cut titles, labels on top of lines, and labels that touch each other. In matplotlib, also run this check before you save, and move or shorten each text that it prints. It finds most overlaps, but not a line that crosses a text box between two data points:
+
+  ```python
+  from matplotlib.text import Text
+  fig.canvas.draw()
+  r = fig.canvas.get_renderer()
+  texts = [t for t in fig.findobj(Text) if t.get_visible() and t.get_text().strip()]
+  boxes = [t.get_window_extent(r) for t in texts]
+  for i, a in enumerate(boxes):
+      for t, b in zip(texts[i + 1:], boxes[i + 1:]):
+          if a.overlaps(b):
+              print("text overlap:", texts[i].get_text(), "|", t.get_text())
+  for ax in fig.axes:
+      for line in ax.get_lines():
+          pts = ax.transData.transform(line.get_xydata())
+          for t, b in zip(texts, boxes):
+              if t.axes is ax and any(b.contains(x, y) for x, y in pts):
+                  print("text on line:", t.get_text())
+  ```
