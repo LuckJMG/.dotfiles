@@ -58,7 +58,7 @@ If you choose a table, read `references/tables.md` before you build it.
 Rules for the chart types:
 
 - **Bar charts**: always start the axis at zero, or the comparison is false. Make bars wider than the gaps between them.
-- **Line graphs**: use lines only for continuous data. A line between categories implies a connection that does not exist. A nonzero baseline is permitted. Say so, and do not zoom so far that small changes look large.
+- **Line graphs**: use lines only for continuous data. A line between categories implies a connection that does not exist. A nonzero baseline is permitted. Say so, and do not zoom so far that small changes look large. Draw a period with no record as a break in the line, not as zero, because zero claims a value that the data does not give. Draw zero only for a real zero in the data. State the breaks in the footnote: "Breaks are months with no record."
 - **Time axis**: use equal intervals. Do not mix decades and years on one axis. If the trend matters more than each date, label only every Nth tick.
 - **Forecast**: show actual data as a solid line and the forecast as a thinner dashed line. Label the two parts, and shade the forecast region lightly.
 - **Range**: to show an average with a range, show the range as a light band around the line.
@@ -195,7 +195,7 @@ Presentation versus document:
 - Alternatively, split the lines into small charts. Stack them vertically with a shared x-axis to compare trends, or place them side by side with a shared y-axis to compare values.
 - Give all small charts the same y scale, because readers compare the height of the panels before they read the ticks. If the values differ so much that a shared scale flattens some panels, choose by the message:
   - The message is about levels: keep the shared scale, or split the panels into two figures by magnitude.
-  - The message is about timing or shape, such as when payments stopped: plot each series as a percent of its own maximum, on one shared 0 to 100% scale. Put the real total in each panel title, and say "percent of its own maximum" in the subtitle.
+  - The message is about timing or shape, such as when payments stopped: plot each series as a percent of its own maximum, on one shared 0 to 100% scale. Put the real total in each panel title, and say "percent of its own maximum" in the subtitle. If the maximum is one isolated value, such as a single unusual month, name it in the panel title, because it pushes the rest of the series down.
 - Alternatively, combine the two: small charts, each with one highlighted line and the others grey. This is dense, so use it for a document, not a live talk.
 - Ask whether the audience needs all categories and all periods. Show less data if possible.
 
