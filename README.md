@@ -52,6 +52,7 @@ Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and 
 - `orthodox-cpp`: Write and review code in Orthodox C++, a minimal subset of C++.
 - `project-docs`: Write project docs from [The Good Docs Project](https://gitlab.com/tgdp/templates) templates (git submodule).
 - `skill-creator`: Create and review skills by the [Agent Skills](https://agentskills.io) specification, and decide between a skill and a command.
+- `ux-design`: Rules for how software asks for attention: notifications, status, failure modes, and privacy, based on "Calm Technology".
 - `ui-design`: Visual design rules for user interfaces, based on "Refactoring UI".
 
 ## Agent Commands
