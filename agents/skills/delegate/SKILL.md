@@ -85,4 +85,5 @@ Before you run the same unit many times, run two or three samples on the lower t
 ## Gotchas
 
 - Effort shapes token use but does not limit it. To limit the output, state a length or a scope in the brief.
+- If the subagent writes text for a person, do not ask it to base every claim on numbers. It then cites every number that it measured. Ask for the numbers that support the main claims.
 - A subagent result can be wrong in a confident tone. Check its claims before you report them as facts.

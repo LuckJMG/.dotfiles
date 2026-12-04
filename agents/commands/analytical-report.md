@@ -30,7 +30,7 @@ Compute each number in the report from the data or take it from the outputs of t
 Use this order. Remove a section or an item that does not apply, for example the feedback table when there is no previous feedback. Rename sections to fit the topic. Start each numbered section on a new page.
 
 1. Title page. Title, a subtitle that names the object, the scope, and the period, then the authors and the date. Then the abstract and the table of contents on the same page.
-2. Abstract. One paragraph with what the report studies, the data with its size and source, the variables that the authors built, the method, the main result with its metric, and the robustness checks with their numbers. Add one line with the data source.
+2. Abstract. One paragraph with what the report studies, the data with its size and source, the variables that the authors built, the method, the main result with its key metric, and whether the robustness checks confirm it. Add one line with the data source.
 3. Introduction. Write these parts in order:
    1. The context: what the data records and why it matters.
    2. The data: source, period, and number of records.
@@ -39,12 +39,12 @@ Use this order. Remove a section or an item that does not apply, for example the
    5. The method in one paragraph: its input, its output, and who can use the answer.
    6. The main idea: the answer in one sentence, in bold. The conclusion repeats it word for word.
    7. A map of the report: which sections do what, and the tools used.
-4. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its number and its consequence: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason.
+4. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its consequence, and with its number only if the number changes a decision: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason.
 5. Exploration. One section for each sub-question that leads to the model. If the authors dropped a part of the original question, give a section with the evidence for that choice.
 6. Built variables. If a variable does not come in the data, explain how the authors built it. Give the rules in order, how the authors validated it, a summary chart, and its limitation. Put the code in the appendix.
 7. Model variables. Change the unit of analysis if the question needs it. Define each variable with a formula and the dimension of the question that it measures. Justify each discarded variable with a number, for example a correlation.
 8. Model. Explain why this family of models fits the problem. Give the preprocessing and its reason, how the method works in one paragraph, the criteria for each parameter in a chart with the chosen value highlighted, and a comparison with a second method.
-9. Results. Give the rule that names each result, for example a group. Give a profile chart with the defining value highlighted, then one list item for each result with its numbers. Report the quality of each result, and name the weakest one. Give concrete examples.
+9. Results. Give the rule that names each result, for example a group. Give a profile chart with the defining value highlighted, then one list item for each result with the number that defines it. Report the quality of each result, and name the weakest one. Give concrete examples.
 10. Robustness. One subsection for each check. Give the number, what changes, and why. Close the open points from earlier sections here.
 11. Conclusion. Answer the question directly, with the main metrics. Say what distinguishes the results. Repeat the main idea. Give a numbered list of limitations and a numbered list of next steps.
 12. Appendix: the data tables behind the charts of the body, the code and other material that is not the subject of the report, the theory of each method (the formula, a "Where:" list for the symbols, how to read the value, and the library function that computes it), the design decisions for the charts, questions that an evaluator can ask with short answers, and reproducibility (the files, the order of execution, the random seeds, and the outputs).
@@ -63,7 +63,7 @@ Sections:
 Figures and tables:
 
 - Before each figure or table, say what it shows. If a design choice is not obvious, give the reason, for example why only one element has color.
-- After each figure or table, write its reading in this order: the numbers, what they mean, the consequence for the next step. Connect the consequence with "so" or "for this reason".
+- After each figure or table, write its reading in this order: the one or two numbers that carry the message, what they mean, the consequence for the next step. Connect the consequence with "so" or "for this reason".
 - Write the chart title as a sentence with the conclusion. Write the caption as what the chart measures, with its units.
 - In the body, show data as a chart that tells what its data table tells. Put the data table in the appendix, and refer to it below the chart: "The values are in appendix 2.1". Keep in the body only tables of text, such as the variable list or the feedback table.
 - Put code, logs, and long listings in the appendix, unless they are the subject of the report. In the body, describe what the code does in one sentence and refer to the appendix.
@@ -77,11 +77,12 @@ Figures and tables:
 
 Decisions and claims:
 
+- The reading flow has priority. In the body, give only the numbers that answer the question or support a decision. Leave the other numbers in the charts and the appendix tables.
 - Give each decision with its reason and the number that supports it.
 - Mark decisions and limitations with a bold label at the start of the paragraph: "**Cleaning decision.**", "**Limitation.**".
 - Give each number with its unit and its base: "31 of the 38 members", "51% of the 1,980 records".
 - Bold the one key fact of a paragraph, at most one per paragraph.
-- Interpret each metric with a published threshold, and cite it. For example, a silhouette between 0.26 and 0.50 indicates a weak structure (Kaufman and Rousseeuw, 1990).
+- Interpret each key metric with a published threshold, and cite it. For example, a silhouette between 0.26 and 0.50 indicates a weak structure (Kaufman and Rousseeuw, 1990).
 - Report weak results as they are. Name the weak part, give its number, and say which check confirms it.
 - If the data does not explain a pattern, say so. Do not invent a cause.
 
