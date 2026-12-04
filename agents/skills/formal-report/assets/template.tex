@@ -1,0 +1,72 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel} % es-tabla: "Tabla", not "Cuadro"
+\usepackage{amsmath,graphicx,booktabs,colortbl,xcolor,array,enumitem,csquotes,float,wrapfig}
+\usepackage{fancyhdr,titlesec,tocloft,etoolbox}
+\usepackage[font=small,labelsep=colon]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursecode}{INF-000}
+\newcommand{\shorttitle}{Report title}
+\newcommand{\reportyear}{2026}
+\newcommand{\authorsfooter}{First Author\\Second Author}
+\newcommand{\institution}{University\\Name}
+
+\definecolor{headblue}{HTML}{3C78D8}
+\definecolor{hlblue}{HTML}{2A78D6}
+\definecolor{rowline}{HTML}{D9D9D9}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\coursecode}
+\fancyhead[C]{\small\shorttitle}
+\fancyhead[R]{\small\reportyear}
+\fancyfoot[L]{\small\sffamily\begin{tabular}[t]{@{}l@{}}\authorsfooter\end{tabular}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\fancyfoot[R]{\small\sffamily\begin{tabular}[t]{@{}r@{}}\institution\end{tabular}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{}
+
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\sectionbreak}{\clearpage}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{2pt}
+\renewcommand{\cftsecaftersnum}{.}
+
+% Table helpers: \head{} for header cells, \hl{} for the one highlighted value.
+\newcommand{\head}[1]{\cellcolor{headblue}\color{white}\bfseries #1}
+\newcommand{\hl}[1]{\color{hlblue}\bfseries #1}
+\newcommand{\rowrule}{\arrayrulecolor{rowline}\hline\arrayrulecolor{black}}
+\AtBeginEnvironment{tabular}{\sffamily\small}
+
+% Main question: centered, bold italics.
+\newenvironment{mainquestion}{\begin{center}\bfseries\itshape\large}{\end{center}}
+
+\begin{document}
+% Title page. Do not use \maketitle, because the title page needs the running header and footer.
+\begin{center}
+  {\LARGE\bfseries Report on <object>\par}\vspace{1em}
+  {\Large\itshape «<subtitle: focus, scope, and period>»\par}\vspace{1em}
+  {\large <Author One> y <Author Two>\par}\vspace{0.5em}
+  <date>\par\vspace{1.5em}
+  {\bfseries\abstractname\par}
+\end{center}
+{\small\itshape <abstract paragraph>\par\medskip <source line>\par}
+\tableofcontents
+
+\section{Introduction}
+<context>
+
+\begin{mainquestion}
+<main question>
+\end{mainquestion}
+
+\end{document}
