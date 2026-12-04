@@ -58,7 +58,7 @@ If you choose a table, read `references/tables.md` before you build it.
 Rules for the chart types:
 
 - **Bar charts**: always start the axis at zero, or the comparison is false. Make bars wider than the gaps between them.
-- **Line graphs**: use lines only for continuous data. A line between categories implies a connection that does not exist. A nonzero baseline is permitted. Say so, and do not zoom so far that small changes look large. Draw a period with no record as a break in the line, not as zero, because zero claims a value that the data does not give. Draw zero only for a real zero in the data. State the breaks in the footnote: "Breaks are months with no record."
+- **Line graphs**: use lines only for continuous data. A line between categories implies a connection that does not exist. A nonzero baseline is permitted. Say so, and do not zoom so far that small changes look large.
 - **Time axis**: use equal intervals. Do not mix decades and years on one axis. If the trend matters more than each date, label only every Nth tick.
 - **Forecast**: show actual data as a solid line and the forecast as a thinner dashed line. Label the two parts, and shade the forecast region lightly.
 - **Range**: to show an average with a range, show the range as a light band around the line.
@@ -149,7 +149,7 @@ Text explains what the visual cannot:
 - Write the conclusion in words. Two readers can take different conclusions from the same chart.
 - Use an action title on a slide or chart: "Estimated 2015 spending is above budget", not "2015 Budget".
 - Give the words in the title and the data that they name the same color, so that the reader connects them.
-- Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Leave a panel without an annotation if the event does not happen in it. The last month of the data is not an event. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
+- Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
 - Put each label and annotation next to the data that it describes, without an arrow. If there is no space, shorten the text, move it, or delete it. Use a leader line only as a last resort: thin, grey, and with no arrowhead. Arrows add marks that compete with the data, and many arrows make a chart look like a diagram.
 - Make each number in a title or an annotation compare like with like: a month with a month, an average with an average, the same period length. A peak month against a yearly average exaggerates the change.
 - Put the data source and notes in a small grey footnote at the bottom.
@@ -193,9 +193,6 @@ Presentation versus document:
 
 - Highlight one line at a time and make the others grey.
 - Alternatively, split the lines into small charts. Stack them vertically with a shared x-axis to compare trends, or place them side by side with a shared y-axis to compare values.
-- Give all small charts the same y scale, because readers compare the height of the panels before they read the ticks. If the values differ so much that a shared scale flattens some panels, choose by the message:
-  - The message is about levels: keep the shared scale, or split the panels into two figures by magnitude.
-  - The message is about timing or shape, such as when payments stopped: plot each series as a percent of its own maximum, on one shared 0 to 100% scale. Put the real total in each panel title, and say "percent of its own maximum" in the subtitle. If the maximum is one isolated value, such as a single unusual month, name it in the panel title, because it pushes the rest of the series down.
 - Alternatively, combine the two: small charts, each with one highlighted line and the others grey. This is dense, so use it for a document, not a live talk.
 - Ask whether the audience needs all categories and all periods. Show less data if possible.
 
