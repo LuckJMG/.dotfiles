@@ -9,7 +9,7 @@ Input: $ARGUMENTS
 
 If the input is empty, use the analysis in the current folder: notebooks, scripts, data, and earlier drafts.
 
-Load the `formal-report` skill and follow it for the facts, the skeleton, the clarity rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with the skill, follow the rule here.
+Load the `formal-report` skill and follow it for the facts, the skeleton, the clarity rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with a skill, follow the rule here. If `formal-report` and `data-visualization` give different rules for the format of a table or a figure, such as the caption, the lines, or the colors, follow `formal-report`.
 
 ## Facts of the data
 

@@ -22,12 +22,12 @@ The main agent orchestrates: it plans, writes briefs, and reviews. Subagents do 
 
 The model sets capability: knowledge, reasoning, and judgment. A brief can steer a model, but it cannot add to what the model knows. Classes do not specialize by domain. They differ in how hard a problem they can do reliably, and at what price and speed.
 
-| Tier | Use for | Claude example |
-|---|---|---|
-| frontier | Long, multi-step, or unsolved problems. Use it only when the strong tier at high effort falls short. | Fable |
-| strong | Complex coding, analysis, architecture, subtle bugs, unfamiliar domains, ambiguous tasks. The default for the main agent. | Opus |
-| mid | Everyday bounded work: code edits that you can describe precisely, documents, data analysis, tool use. The default for workers. | Sonnet |
-| small | High-volume work with a clear correct output: search, extraction, classification, summaries. | Haiku |
+| Tier | Use for |
+|---|---|
+| frontier | Long, multi-step, or unsolved problems. Use it only when the strong tier at high effort falls short. |
+| strong | Complex coding, analysis, architecture, subtle bugs, unfamiliar domains, ambiguous tasks. The default for the main agent. |
+| mid | Everyday bounded work: code edits that you can describe precisely, documents, data analysis, tool use. The default for workers. |
+| small | High-volume work with a clear correct output: search, extraction, classification, summaries. |
 
 Map the models that you have to these tiers by capability and price: the cheapest is small, the most expensive is frontier. Use only models that you have access to. Do not change the provider unless the user asks.
 
