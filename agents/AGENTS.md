@@ -35,5 +35,6 @@ Before you write, change, debug, review, or refactor code, load the `coding-prac
 - After each finished logical change passes the tests, commit it without asking. Two bug fixes are two commits. Push only when I ask.
 - To get a clean working tree, use `git stash`, not a commit.
 - Before you start a change, create a branch.
+- If I say "merge", merge the branch into `main` with no pull request. Open a pull request only if I ask for one.
 - Follow the commit and branch conventions of the repository. Find them in its log and contributing guide.
 - If it has none, use Conventional Commits. In the body, give the motivation and what changed from the previous implementation. Name the branch `<type>/<description>` by Conventional Branch, with the type feat, fix, hotfix, release, or chore. The description is short and lowercase, with a ticket number if there is one: `feat/issue-123-add-login`, `release/v1.2.0`.
