@@ -33,9 +33,6 @@ Personal development environment configuration for Linux.
 `agents/AGENTS.md` sets the default behavior of every agent on this machine. It is based on these sources:
 
 - [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish): ASD-STE100 style for chat and for text that agents read.
-- [ponytail](https://github.com/DietrichGebert/ponytail): Lazy senior developer style for code.
-- [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/): Keep the behavior of a code unit visible in that unit.
-- [Don't Write Comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA): When to write a comment.
 - [Git Commit Best Practices](https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf60): Commit practices.
 - [Conventional Commits](https://www.conventionalcommits.org/): Default format for commit messages.
 - [Conventional Branch](https://conventionalbranch.org/): Default format for branch names.
@@ -45,7 +42,7 @@ Personal development environment configuration for Linux.
 Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and Antigravity.
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
-- `coding-practices`: Design, debugging, and refactoring rules for code that stays easy to change, based on "The Pragmatic Programmer".
+- `coding-practices`: Least-code, locality, comment, test, design, and debugging rules, based on [ponytail](https://github.com/DietrichGebert/ponytail), [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/), [Don't Write Comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA), and "The Pragmatic Programmer". `AGENTS.md` loads it for all code work.
 - `data-visualization`: Rules for charts, tables, slides, and dashboards that show data to an audience.
 - `delegate`: Split work across subagents and choose the model and effort of each one.
 - `document-writing`: Writing rules for finished documents such as reports, essays, and theses.
