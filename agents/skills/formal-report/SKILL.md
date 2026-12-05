@@ -28,7 +28,7 @@ Take each number from the sources or compute it in code. Do not compute a number
 Use this order. Remove a section or an item that does not apply, for example the feedback table when there is no previous feedback. Rename sections to fit the topic. Start each numbered section on a new page. If most sections are shorter than half a page, delete the `\sectionbreak` line of the template, because many half-empty pages break the reading flow.
 
 1. Title page. Title, a subtitle that names the object, the scope, and the period, then the authors and the date. Then the abstract and the table of contents on the same page.
-2. Abstract. One paragraph with what the report studies, the material with its size and source, the method, the main result with its number, and the checks that support it. Add one line with the source.
+2. Abstract. One paragraph with what the report studies, the material with its size and source, the method, the main result with its key number, and whether the checks confirm it. Add one line with the source.
 3. Introduction. Write these parts in order:
    1. The context: what the report studies and why it matters.
    2. The material: source, scope, and size.
@@ -53,6 +53,7 @@ Sections:
 
 Decisions and claims:
 
+- The reading flow has priority. In the body, give only the numbers that answer the question or support a decision. Leave the other numbers in the charts and the appendix tables.
 - Give each decision with its reason and the fact or number that supports it.
 - Mark decisions and limitations with a bold label at the start of the paragraph: "**Decision.**", "**Limitation.**".
 - Give each number with its unit and its base: "31 of the 38 members", "51% of the 1,980 records".
@@ -68,7 +69,7 @@ Content:
 - In the body, show data as a chart that tells what its data table tells. Put the data table in the appendix, and refer to it below the chart: "The values are in appendix 2.1". Keep in the body only tables of text, such as a list of terms or the feedback table.
 - Put code, logs, and long listings in the appendix, unless they are the subject of the report. In the body, describe what the code does in one sentence and refer to the appendix.
 - Before each figure or table, say what it shows. If a design choice is not obvious, give the reason, for example why only one element has color.
-- After each figure or table, write its reading in this order: the numbers, what they mean, the consequence for the next step. Connect the consequence with "so" or "for this reason".
+- After each figure or table, write its reading in this order: the one or two numbers that carry the message, what they mean, the consequence for the next step. Connect the consequence with "so" or "for this reason".
 - Write the chart title as a sentence with the conclusion. Write the caption as what the chart measures, with its units.
 - Give each entity one name and one color in every table, figure, and paragraph.
 
