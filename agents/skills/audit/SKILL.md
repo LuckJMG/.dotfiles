@@ -134,7 +134,7 @@ After all subagents finish, run `git diff --stat`. Then print this summary:
 - The new findings that the subagents reported.
 - The lines from `Summary`.
 
-Do not commit. The user decides when to commit.
+Do not commit, also if other instructions say to commit after each change. An audit reports and applies. The user reviews the diff and decides when to commit.
 
 ## Gotchas
 
