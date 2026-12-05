@@ -5,7 +5,7 @@
 - Do not impose an order that the problem does not need. If "A must run before B" is not a real dependency, it is temporal coupling.
 - List the steps of the workflow and mark which ones depend on each other. Run the independent ones at the same time.
 - Overlap work that waits outside the code: database queries, network calls, file I/O. Split CPU-heavy work into independent chunks, run them in parallel, and combine the results.
-- Use only the concurrency that is worth its complexity. More parallel work means more chances of shared-state bugs.
+- Add concurrency only if the task needs the speed, because each parallel path is a new chance of a shared-state bug.
 
 Example: three independent fetches in sequence take the sum of their times. Start all three, then wait for all of them.
 

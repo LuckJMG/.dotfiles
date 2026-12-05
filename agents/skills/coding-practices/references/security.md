@@ -21,7 +21,7 @@ After the code works, list how it can fail or be abused, and add those cases to 
 - Never commit secrets, keys, or passwords. Read them from the environment or a secret store.
 - Encrypt sensitive data at rest and in transit.
 - Never write your own cryptography or authentication. Use a vetted library or provider.
-- Update a dependency with a known vulnerability as soon as a fix exists.
+- If a dependency that you add or change has a known vulnerability, use a version with the fix.
 
 ## Passwords
 

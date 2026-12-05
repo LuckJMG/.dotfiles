@@ -64,30 +64,27 @@ If the code handles input from outside, authentication, secrets, files, shell co
 
 ## Debugging
 
-1. Read the whole error message first.
-2. Reproduce the failure with one command, ideally a test that fails. Write the test before the fix.
-3. Make sure that you see the wrong value before you chase it. Prove each assumption: print it, assert it, or test it.
-4. Suspect your own code and the last change before the library, the compiler, or the OS.
+1. Reproduce the failure with one command, ideally a test. If no test fails on the bug, write one before the fix.
+2. Find the first error in the full output. Do not cut the output with `head` or `tail` before you find it, because later errors often follow from the first one.
+3. Prove each assumption before you act on it: print the value, assert it, or run it. Do not fix a cause that you only guessed.
+4. Before you call a failure pre-existing or blame a library, run the same command without your change, for example after `git stash`.
 5. Halve the search space: a middle frame of the stack, half of the input data, or `git bisect` with the failing test.
 6. Fix the cause, not the symptom. A patch such as `if rate > 1: rate /= 100` hides a bug in the code that produced the rate.
 7. After the fix, search for the same mistake in other places, and keep the test.
 
-Do not program by coincidence. If you cannot explain why the code works, it works by luck. Rely only on documented behavior. Remove calls that you added by trial and error and that do nothing. A `+1` or `-1` patch usually hides a missing model, such as time zones (use UTC).
+If the failure goes away and you cannot explain why, the fix is not done. Revert each edit from attempts that did not fix the failure, because a reader of the diff cannot tell that those edits do nothing. Rely only on documented behavior of a library, not on behavior that you saw in one run. A `+1` or `-1` patch usually hides a missing model, such as time zones (use UTC).
 
 ## Refactoring and cleanup
 
 - Refactor in small steps that keep the behavior, and run the tests after each step. Do not add a feature in the same step.
-- Refactor when you see duplicated knowledge, a change that touches many modules, a name that lies, or right after a test passes.
 - If you change an interface, make the old callers fail to compile or fail fast, so that you find each one.
 - Fix a small defect that you meet in the code that you touch: a wrong comment, dead code, a misleading name. If you cannot fix it now, leave a clear marker, such as a `TODO` with the reason or a "not implemented" error. Do not start a large cleanup outside the task. If a design rule needs a change to a public signature that the task did not ask for, such as removing a global from every function, report it and do not make it.
 - Comment why, not how: the reason, the rejected option, the trade-off. Document the public API next to the code.
 
 ## Algorithm cost
 
-- For each loop over data, estimate how the cost grows: one loop is O(n), a nested loop is O(n·m), a halving search is O(log n).
-- Ask how large n can get. If n is small and bounded, keep the simple code. If n comes from users, files, or a database, avoid a nested loop or a query inside a loop. For example, use a set instead of a list for membership tests.
-- Measure with several input sizes before you optimize. Optimize only a confirmed bottleneck.
-- Use the library sort and search.
+- If n comes from users, files, or a database, do not write a nested loop over it or a query inside a loop. Use a set or a dict for membership tests, and one query for the batch.
+- If n is small and bounded, keep the simple code. Optimize only a bottleneck that a measurement with several input sizes confirms.
 
 ## Gotchas
 
@@ -95,6 +92,4 @@ Do not program by coincidence. If you cannot explain why the code works, it work
 - A shared helper is a coupling point. Each caller now depends on each change to it, so the extraction that removes three similar lines often makes the code harder to change.
 - Validation at a trust boundary and an assertion are different tools. Bad user input gets an error message. An impossible internal state gets an assertion that stops the program.
 - A `finally` that releases a variable that the `try` never assigned raises a second error that hides the first one. Acquire before the `try`.
-- Too much configuration is as bad as none. A system with thousands of options needs weeks for each change.
-- An O(n²) algorithm can beat an O(n log n) one for small n. Measure before you replace it.
-- A fix that touches only the failing line is suspect. Find where the wrong value came from.
+- The line that raises the error is often not the line with the bug. Before you edit it, trace where its wrong value came from.
