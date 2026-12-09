@@ -43,7 +43,7 @@ Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and 
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
 - `coding-practices`: Least-code, locality, comment, test, design, and debugging rules, based on [ponytail](https://github.com/DietrichGebert/ponytail), [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/), [Don't Write Comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA), and "The Pragmatic Programmer". `AGENTS.md` loads it for all code work.
-- `diagram-design`: Choose and draw diagrams (flowchart, sequence, ER, C4, architecture, and more) as draw.io files or Mermaid, with a file checker. Based on the draw.io documentation.
+- `diagram-design`: Choose and draw diagrams (flowchart, sequence, ER, C4, architecture, and more) as Mermaid (default) or draw.io files, with a draw.io file checker. Based on the draw.io documentation.
 - `data-visualization`: Rules for charts, tables, slides, and dashboards that show data to an audience.
 - `delegate`: Split work across subagents and choose the model and effort of each one.
 - `document-writing`: Writing rules for finished documents such as reports, essays, and theses.

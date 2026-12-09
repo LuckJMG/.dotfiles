@@ -1,11 +1,12 @@
 ---
 name: diagram-design
-description: Choose, draw, and review diagrams that a reader understands at a glance, and write them as draw.io files or Mermaid. Use when the user asks for a diagram, flowchart, process map, swimlane, BPMN, sequence, class, state, activity, use case, ER, data flow, C4, architecture, network, cloud, org chart, mind map, or dependency diagram, or asks to "draw how this works", "show the flow", "map the architecture", "document the database", or fix a messy or confusing diagram, also when a document or README needs a picture of a system or a process. Covers the choice of diagram type, abstraction level, notation, layout, connectors, labels, color, splitting into pages, the draw.io XML format, and a file checker. Do not use it for charts of numeric data.
+description: Choose, draw, and review diagrams that a reader understands at a glance, and write them as Mermaid or as draw.io files. Use when the user asks for a diagram, flowchart, process map, swimlane, BPMN, sequence, class, state, activity, use case, ER, data flow, C4, architecture, network, cloud, org chart, mind map, or dependency diagram, or asks to "draw how this works", "show the flow", "map the architecture", "document the database", or fix a messy or confusing diagram, also when a document or README needs a picture of a system or a process. Covers the choice of diagram type, abstraction level, notation, layout, connectors, labels, color, splitting into pages, Mermaid syntax, the draw.io XML format, and a draw.io file checker. Do not use it for charts of numeric data.
 metadata:
   sources: |-
     draw.io documentation, best practices (https://www.drawio.com/docs/best-practice/)
     draw.io documentation, diagram types (https://www.drawio.com/docs/diagram-types/)
     draw.io documentation, file format and diagram generation (https://www.drawio.com/docs/reference/)
+    Mermaid documentation (https://mermaid.js.org/)
 ---
 
 # Diagram design
@@ -44,32 +45,41 @@ If the type has a standard notation, read [references/diagram-types.md](referenc
 - Take each element and relation from the code, the configuration, the documents, or the user. Do not add a component, step, or connection that the source does not show. If the source does not say, ask, or leave it out and say so in the reply.
 - Name each element once and use that name everywhere, in the diagram and in the text around it. Use one naming pattern for each kind of element, for example verb and noun for steps ("Check stock") and nouns for systems.
 - Keep labels short: a shape label up to about five words, an edge label up to three. Put details in a legend or a note as a text cell (`text;` style), or in the text of the document.
-- If a page needs more than 25 shapes, split it. Draw an overview page, and link each overview shape to a detail page in the same file.
+- If a diagram needs more than 25 shapes, split it. Draw an overview, and one detail diagram for each overview element that needs it.
 
 ## 4. Lay out
 
-- Choose one flow direction for the page: top to bottom for documents and print, left to right for slides and wide screens. Start at the top left.
-- Put the main path in one straight line. Branches leave the main path and come back to it.
-- Align shapes in rows and columns on a 10 px grid. Give shapes of the same kind the same size. Leave at least 40 px between shapes, and the same gap between each step of a sequence.
-- Use space to group: put related shapes close and leave a larger gap between groups. If a group has a name or a boundary (a team, a subnet, a container), draw a labeled container around it.
-- Avoid edge crossings. Reorder the shapes before you add waypoints. If two edges must cross, make the crossing at a right angle.
+- Choose one flow direction: top to bottom for documents and print, left to right for slides and wide screens.
+- Put the main path in one straight line. Branches leave the main path and come back to it. A loop is one edge back to the earlier step, labeled with its condition ("Change requested").
+- If one column passes about 12 nodes, the diagram gets too tall to read on one screen. Draw an overview with one node for each phase, and one detail diagram for each phase that needs it.
+- If a group has a name or a boundary (a team, a subnet, a container), draw a labeled box around it.
+- Avoid edge crossings. Reorder the elements before you add bends. If two edges must cross, make the crossing at a right angle.
 - Draw no edge through a shape, and let no label overlap a line or a shape.
+
+In draw.io, you also place each shape: align shapes in rows and columns on a 10 px grid, give shapes of the same kind the same size, and leave at least 40 px between shapes. In Mermaid, the renderer places the nodes, and you control the layout with the direction, the order of declaration, and subgraphs.
 
 ## 5. Style
 
-- Use orthogonal connectors (`edgeStyle=orthogonalEdgeStyle`) for flows and architecture. Give all connectors the same line width and arrowhead. Use a dashed line only with one meaning, such as optional, asynchronous, or external.
+- In draw.io, use orthogonal connectors (`edgeStyle=orthogonalEdgeStyle`) for flows and architecture. Give all connectors the same line width and arrowhead. Use a dashed line only with one meaning, such as optional, asynchronous, or external.
 - Use color only if it carries a meaning, and keep that meaning on all pages. Draw the main path or the system in focus in one color, and the context in grey. Use at most four colors, and do not use color as the only signal: add a label or a shape.
-- Use one font and at most two sizes: one for labels and a larger one for container titles.
 - If the diagram uses colors, line styles, or icons that the reader can misread, add a legend.
 - Give the page a title that states the question or the scope, such as "Refund approval, from request to payment".
 
-## 6. Write the file
+## 6. Write the diagram
 
-Write a `.drawio` file by default, because the user can edit it and export it to PNG, SVG, or PDF. If the destination renders Mermaid, such as a Markdown file on GitHub or GitLab, write a Mermaid code block instead, and apply the same rules.
+Write Mermaid by default, because it is plain text: it lives next to the code and the documents, shows in a diff, and renders in Markdown on GitHub, GitLab, and most wikis. Before you write it, read [references/mermaid.md](references/mermaid.md). Put it in a ```` ```mermaid ```` block in the target document, or in a `.mmd` file if there is no document.
 
-Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-xml.md). Give each shape its final position and size in the file, because draw.io runs no layout when it opens a file. Compute the positions from your grid: column `x = 40 + col * (width + gap)`, row `y = 40 + row * (height + gap)`. Inside a container, compute the same grid from the top left of the container, below its title bar. To fan one source out to many targets, give each target its own edge from the same source.
+Write a `.drawio` file instead if the user asks for draw.io, or if the diagram needs BPMN, vendor icons (AWS, Azure, GCP, Cisco), exact positions, several linked pages, or more than 25 nodes. Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-xml.md). Give each shape its final position and size in the file, because draw.io runs no layout when it opens a file. Compute the positions from your grid: column `x = 40 + col * (width + gap)`, row `y = 40 + row * (height + gap)`. Inside a container, compute the same grid from the top left of the container, below its title bar. To fan one source out to many targets, give each target its own edge from the same source.
 
 ## 7. Check
+
+For Mermaid:
+
+1. Render the diagram to a PNG and look at the image: `mmdc -i diagram.mmd -o diagram.png -s 2`. If `mmdc` is not installed and Node.js is, run `npx -y @mermaid-js/mermaid-cli@12.2.0` with the same flags. The first run downloads a headless browser. For a block inside a Markdown file, copy the block to a `.mmd` file first.
+2. If the render fails, read the first line of the error: it names the tokens that the parser expected. Ignore the stack trace lines that start with `at`. Look for crossings, edges through nodes, and labels on lines in the image, and fix them with the direction, the order, or subgraphs.
+3. If you cannot render, read the code against the gotchas of the reference: quoted labels, no `end` as an id, and one `end` for each block.
+
+For draw.io:
 
 1. Run the checker and fix each error and warning:
 
@@ -79,12 +89,17 @@ Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-
 
    It reports broken references, duplicate ids, missing geometry, overlapping shapes, shapes without a matching perimeter, unlabeled decision branches, long labels, crowded pages, and possible edge crossings or edges through shapes. It approximates each edge as straight lines between centers and waypoints, so a "possible" finding can be false for an orthogonal edge. Exit code 1 means errors.
 2. If a draw.io desktop app is installed, export a PNG and look at it: `drawio -x -f png -o out.png diagram.drawio`. Look for crossings, edges through shapes, and labels on lines.
-3. Read the diagram against the question of step 1. If an element does not help to answer it, remove it.
-4. If the user asks for a change, change only what they asked for, and keep the ids and positions of the other cells.
+
+For both:
+
+1. Read the diagram against the question of step 1. If an element does not help to answer it, remove it.
+2. If the user asks for a change, change only what they asked for, and keep the ids and positions of the other elements.
 
 ## Gotchas
 
 - A diagram generated from a description often has elements that the system does not have. Make sure that each element exists in the source.
+- Keep the order and the steps of the source, also when the source is vague. Do not reorder steps to make a cleaner drawing. Name the ambiguity in the reply.
+- In Mermaid, an unquoted label with parentheses, a colon, or a comma breaks the diagram, and `end` as a node id closes the block.
 - draw.io ignores an unknown or misspelled style key with no error. Copy style keys from the reference.
 - An unescaped `&`, `<`, or `>` in a label breaks the whole file. With `html=1`, the label HTML must be XML-escaped.
 - A shape in a container has `x` and `y` relative to the container, not to the page.
