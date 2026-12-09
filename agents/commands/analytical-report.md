@@ -9,7 +9,7 @@ Input: $ARGUMENTS
 
 If the input is empty, use the analysis in the current folder: notebooks, scripts, data, and earlier drafts.
 
-Load the `report-writing` skill and follow it for the facts, the line of argument, the skeleton, the writing rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with a skill, follow the rule here. If `report-writing` and `data-visualization` give different rules for the format of a table or a figure, such as the caption, the lines, or the colors, follow `report-writing`.
+Load the `engaging-read` skill and follow it for the facts, the line of argument, the skeleton, the writing rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with a skill, follow the rule here. If `engaging-read` and `data-visualization` give different rules for the format of a table or a figure, such as the caption, the lines, or the colors, follow `engaging-read`.
 
 ## Facts of the data
 

@@ -1,9 +1,9 @@
 ---
-name: report-writing
+name: engaging-read
 description: Write a report that a reader who did not do the work understands on the first read, and build it as a PDF. Use when the user asks for a report, a technical report, a project or internship report, a lab report, a progress report, or a case study, or asks to turn notes, results, or a draft into a finished document, also when the user only says "write the report", "arma el informe", or "make this easier to read". Puts understanding, reading flow, and text quality before formality. Covers the structure, the explanation of each idea, the numbers, figures, tables, and code placement, the LaTeX template, and the build check. Do not use it for slides, essays without sections, or step-by-step documentation.
 ---
 
-# Report writing
+# Engaging read
 
 A report explains one main question and its answer to a reader who did not do the work, for example a teacher, a client, or a manager. The goal is that this reader understands the report on the first read, without the code, the data, or the authors next to them.
 
