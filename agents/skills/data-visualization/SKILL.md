@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Make or review charts, graphs, tables, slides, decks, dashboards, and reports that show data to an audience, so that the audience gets one clear message. Use when you write plotting code in any tool (matplotlib, seaborn, plotly, ggplot, Excel, D3, Vega), build a slide or report with numbers, or fix a chart or a table, also when the user only says "make this chart better", "visualize this data", "present these results", or "this graph is confusing". Covers context, choice of visual, clutter, focus of attention, design, and story structure. Do not use it for exploratory plots that only you read to find patterns.
+description: Make or review charts, graphs, tables, and dashboards that show data to an audience, so that the audience gets one clear message. Use when you write plotting code in any tool (matplotlib, seaborn, plotly, ggplot, Excel, D3, Vega), put a chart or a table of numbers in a report, slide, or dashboard, or fix a chart or a table, also when the user only says "make this chart better", "visualize this data", "plot these results", or "this graph is confusing". Covers context, choice of visual, clutter, focus of attention, text, and many overlapping lines. Do not use it for exploratory plots that only you read to find patterns, or for the story structure and order of a whole slide deck or talk.
 metadata:
   sources: |-
     "Storytelling with Data" by Cole Nussbaumer Knaflic
@@ -12,7 +12,7 @@ metadata:
 
 These rules apply to explanatory visuals: a visual that tells an audience one specific thing. They do not apply to exploratory analysis, where you plot data to find what is interesting.
 
-Do the six steps in order. Do not start with the tool or the chart type. Tool defaults do not know the message, so change each default that does not serve it.
+Do the five steps in order. Do not start with the tool or the chart type. Tool defaults do not know the message, so change each default that does not serve it.
 
 ## Step 1: Understand the context
 
@@ -21,7 +21,7 @@ Before you make a visual, answer these questions. If the user did not give the a
 1. **Who** is the audience? Name one specific audience, for example the decision maker. Do not write for "all stakeholders". If there are two audiences with different needs, make two versions.
 2. **What** must the audience know or do? Write the action with a verb (approve, change, invest, stop). If no action fits, recommend next steps.
 3. **How** will the audience get the content?
-   - Live presentation: the speaker controls the order. Keep slides sparse and put on them only what supports the spoken words.
+   - Live presentation: the speaker controls the order. Keep the visual sparse and put on it only what supports the spoken words.
    - Written report or email: the reader controls the order. Put more detail and explicit text on the page, because nobody is there to answer questions.
 4. **Tone**: Is it a success, a warning, or a neutral status? The tone sets color and words.
 5. **Data**: Choose the data after you know the audience and the action. Include data that goes against the point. A one-sided story is misleading and loses credibility.
@@ -32,8 +32,6 @@ Then write two items:
 - **3-minute story**: one paragraph that tells the full message without visuals.
 
 If you cannot write the Big Idea, you do not know the message yet. Do not make the visual.
-
-For a deck or report, write a storyboard first: one headline per slide or section, as plain text, in order. These headlines become the slide titles. Agree on the storyboard with the user before you make the content.
 
 ## Step 2: Choose the visual
 
@@ -122,7 +120,7 @@ Color rules:
 - Use grey, not black, for the base, because color stands out more against grey. Use one bold color for emphasis. Blue is a good default: it avoids most colorblind problems and prints well in black and white.
 - Use color only when it has a purpose. Do not accept the tool default palette.
 - Do not use a rainbow palette or one color per category. For magnitude, use the saturation of one color.
-- Use color consistently. If a category has a color on one slide, keep that color on all slides. Do not use that color for something else.
+- Use color consistently. If a category has a color in one visual, keep that color in all visuals of the same report or deck. Do not use that color for something else.
 - Do not use red and green together, because about 8% of men are colorblind. For positive and negative, use blue and orange. Alternatively, add a second cue: bold, a `+` or `−` sign, or saturation.
 - Match the tone. Use muted colors for a serious topic and bright colors for a light topic.
 - With brand colors, use one or two brand colors for emphasis and grey for the rest. If the brand color has low contrast, use bold black or another color for emphasis.
@@ -147,7 +145,7 @@ Text explains what the visual cannot:
 
 - Give every chart a title and every axis a title. Exceptions are very rare. Capitalize only the first word of a title.
 - Write the conclusion in words. Two readers can take different conclusions from the same chart.
-- Use an action title on a slide or chart: "Estimated 2015 spending is above budget", not "2015 Budget".
+- Use an action title on a chart: "Estimated 2015 spending is above budget", not "2015 Budget".
 - Give the words in the title and the data that they name the same color, so that the reader connects them.
 - Annotate important points on the chart: the reason for a peak, an external event, a nuance. Use two or three annotations at most in the whole figure. In small multiples, use at most one per panel, of the same kind in every panel. Each one must give information that the title and the axes do not give. Delete an annotation that repeats a value that the axis shows or a fact that the title states.
 - Put each label and annotation next to the data that it describes, without an arrow. If there is no space, shorten the text, move it, or delete it. Use a leader line only as a last resort: thin, grey, and with no arrowhead. Arrows add marks that compete with the data, and many arrows make a chart look like a diagram.
@@ -167,29 +165,11 @@ Polish matters: readers judge a careful design as easier to use and tolerate its
 
 If the audience is used to an old format, show the old and new versions side by side and state the benefits of the new version.
 
-## Step 6: Tell the story
+If the visual is for a live talk, keep it sparse, because the speaker gives the "so what" aloud. If it is read alone, write the "so what" on it as a title and annotations.
 
-Structure every communication with a beginning, a middle, and an end.
+## Many overlapping lines
 
-- **Beginning**: the setting, the main character (the audience), the imbalance (what changed or what is the problem), and the desired state. Tension between "what is" and "what could be" makes the audience care.
-- **Middle**: background, comparisons, examples, data that shows the problem, the cost of no action, the options, and the benefits of your solution. Frame it in terms of what motivates the audience.
-- **End**: a clear call to action. Tie it back to the problem from the beginning.
-
-Order:
-
-- **Chronological**: use it when you must build credibility or when the audience cares about the process.
-- **Lead with the ending**: use it when the audience trusts you and wants the answer. Start with the call to action, then give the support.
-
-Repetition: tell the audience what you will tell them, tell them, then summarize. In a deck, use an executive summary at the start and a recap with the actions at the end. For a recurring report, put the story first and treat the report tables as the appendix.
-
-Presentation versus document:
-
-- **Live**: show one point at a time. Show the empty chart first, with only the axes. Then add or highlight one series per slide. Keep the base visual and the category order the same, and move only the emphasis. Animate only with appear and disappear, never with fly-in or fade effects.
-- **Written or sent after the meeting**: use one fully annotated visual that explains itself without a speaker. Write the "so what" of each slide or section in words.
-- One version for both uses serves neither. Make the live steps and a final annotated version.
-- Do not put a full table on a slide. Show the point. Put the table in the appendix.
-
-**Spaghetti graph** (many lines that overlap):
+If a line graph has many lines that overlap (a spaghetti graph), use one of these methods:
 
 - Highlight one line at a time and make the others grey.
 - Alternatively, split the lines into small charts. Stack them vertically with a shared x-axis to compare trends, or place them side by side with a shared y-axis to compare values.
@@ -211,9 +191,7 @@ Before you deliver, make sure that each item is true:
 - [ ] Two or three annotations at most, each next to its data, with no arrows.
 - [ ] Text is left-aligned and elements align on clean lines. Margins are empty.
 - [ ] Colors are consistent across all visuals and safe for colorblind readers.
-- [ ] Deck: the slide titles alone tell the story (horizontal logic). Each slide's title, text, and visual support one point (vertical logic).
-- [ ] Deck: write down the main point of each slide. The list matches the storyboard (reverse storyboarding).
-- [ ] For a live presentation, slides are sparse. For a document, the text explains the "so what" without a speaker.
+- [ ] For a live talk, the visual is sparse. For a document, the text explains the "so what" without a speaker.
 
 ## Gotchas
 
