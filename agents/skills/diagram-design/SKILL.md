@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Choose, draw, and review diagrams that a reader understands at a glance, and write them as Mermaid or as draw.io files. Use when the user asks for a diagram, flowchart, process map, swimlane, BPMN, sequence, class, state, activity, use case, ER, data flow, C4, architecture, network, cloud, org chart, mind map, or dependency diagram, or asks to "draw how this works", "show the flow", "map the architecture", "document the database", or fix a messy or confusing diagram, also when a document or README needs a picture of a system or a process. Covers the choice of diagram type, abstraction level, notation, layout, connectors, labels, color, splitting into pages, Mermaid syntax, the draw.io XML format, and a draw.io file checker. Do not use it for charts of numeric data.
+description: Choose, draw, and review diagrams that a reader understands at a glance, and write them as draw.io files or Mermaid, by the medium. Use when the user asks for a diagram, flowchart, process map, swimlane, BPMN, sequence, class, state, activity, use case, ER, data flow, C4, architecture, network, cloud, org chart, mind map, or dependency diagram, or asks to "draw how this works", "show the flow", "map the architecture", "document the database", or fix a messy or confusing diagram, also when a document or README needs a picture of a system or a process. Covers the choice of diagram type, abstraction level, notation, layout, connectors, labels, color, splitting into pages, Mermaid syntax, the draw.io XML format, and a draw.io file checker. Do not use it for charts of numeric data.
 metadata:
   sources: |-
     draw.io documentation, best practices (https://www.drawio.com/docs/best-practice/)
@@ -67,9 +67,18 @@ In draw.io, you also place each shape: align shapes in rows and columns on a 10 
 
 ## 6. Write the diagram
 
-Write Mermaid by default, because it is plain text: it lives next to the code and the documents, shows in a diff, and renders in Markdown on GitHub, GitLab, and most wikis. Before you write it, read [references/mermaid.md](references/mermaid.md). Put it in a ```` ```mermaid ```` block in the target document, or in a `.mmd` file if there is no document.
+Choose the format by the medium where the diagram goes. The diagram must integrate with that medium: render in place, stay editable there, and match its other figures.
 
-Write a `.drawio` file instead if the user asks for draw.io, or if the diagram needs BPMN, vendor icons (AWS, Azure, GCP, Cisco), exact positions, several linked pages, or more than 25 nodes. Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-xml.md). Give each shape its final position and size in the file, because draw.io runs no layout when it opens a file. Compute the positions from your grid: column `x = 40 + col * (width + gap)`, row `y = 40 + row * (height + gap)`. Inside a container, compute the same grid from the top left of the container, below its title bar. To fan one source out to many targets, give each target its own edge from the same source.
+| Medium | Format |
+|---|---|
+| No medium given, a standalone diagram, a slide, or a document that embeds images | `.drawio` file, exported to SVG, PNG, or PDF if the medium needs an image |
+| Markdown on GitHub or GitLab, a wiki, or docs next to the code | Mermaid block in the document |
+| A project that already has diagrams | The format of the existing diagrams |
+| The user names a format | That format |
+
+Write a `.drawio` file by default, because the user can edit it and export it to SVG, PNG, or PDF. Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-xml.md). Give each shape its final position and size in the file, because draw.io runs no layout when it opens a file. Compute the positions from your grid: column `x = 40 + col * (width + gap)`, row `y = 40 + row * (height + gap)`. Inside a container, compute the same grid from the top left of the container, below its title bar. To fan one source out to many targets, give each target its own edge from the same source.
+
+Before you write Mermaid, read [references/mermaid.md](references/mermaid.md). Put it in a ```` ```mermaid ```` block in the target document, or in a `.mmd` file if there is no document. If a Mermaid diagram needs BPMN, vendor icons, exact positions, linked pages, or more than 25 nodes, use draw.io and embed the exported image.
 
 ## 7. Check
 
