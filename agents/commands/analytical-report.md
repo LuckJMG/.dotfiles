@@ -9,7 +9,7 @@ Input: $ARGUMENTS
 
 If the input is empty, use the analysis in the current folder: notebooks, scripts, data, and earlier drafts.
 
-Load the `formal-report` skill and follow it for the facts, the skeleton, the clarity rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with a skill, follow the rule here. If `formal-report` and `data-visualization` give different rules for the format of a table or a figure, such as the caption, the lines, or the colors, follow `formal-report`.
+Load the `report-writing` skill and follow it for the facts, the line of argument, the skeleton, the writing rules, the placement of figures and tables, the visual style, and the build. For each chart, also follow the `data-visualization` skill if it is installed. The rules below add what a data analysis needs. If a rule here conflicts with a skill, follow the rule here. If `report-writing` and `data-visualization` give different rules for the format of a table or a figure, such as the caption, the lines, or the colors, follow `report-writing`.
 
 ## Facts of the data
 
@@ -24,7 +24,7 @@ Compute each number in the report from the data or take it from the outputs of t
 
 Replace the body of the skeleton with these sections, in this order. Keep only the sections that the question needs. For example, a descriptive question has no model, so drop sections 3 to 5 and the second method:
 
-1. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its consequence, and with its number only if the number changes a decision: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason, with the label "**Cleaning decision.**".
+1. Data description and cleaning. State what one row is. Give a table of the variables with name, type, and description. Give each quality check as a list item with its consequence, and with its number only if the number changes a decision: missing values, duplicates, inconsistent names. Show the coverage over time and the distribution of the main measure. End with the cleaning decision and its reason.
 2. Exploration. One section for each sub-question that leads to the model.
 3. Built variables. If a variable does not come in the data, explain how the authors built it. Give the rules in order, how the authors validated it, a summary chart, and its limitation.
 4. Model variables. Change the unit of analysis if the question needs it. Define each variable with a formula and the dimension of the question that it measures. Justify each discarded variable with a number, for example a correlation.

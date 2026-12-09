@@ -34,7 +34,6 @@
 
 \titleformat{\section}{\Large\bfseries}{\thesection.}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
-\newcommand{\sectionbreak}{\clearpage}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecfont}{\normalfont}
 \renewcommand{\cftsecpagefont}{\normalfont}
@@ -61,6 +60,7 @@
 \end{center}
 {\small\itshape <abstract paragraph>\par\medskip <source line>\par}
 \tableofcontents
+\clearpage
 
 \section{Introduction}
 <context>
@@ -69,6 +69,7 @@
 <main question>
 \end{mainquestion}
 
+\clearpage
 \appendix
 \section{Appendix}
 <data tables, code, theory, reproducibility>
