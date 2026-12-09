@@ -50,7 +50,7 @@ If the type has a standard notation, read [references/diagram-types.md](referenc
 ## 4. Lay out
 
 - Choose one flow direction: top to bottom for documents and print, left to right for slides and wide screens.
-- Put the main path in one straight line. Branches leave the main path and come back to it. A loop is one edge back to the earlier step, labeled with its condition ("Change requested").
+- Put the main path in one straight line. Branches leave the main path and come back to it. A loop is one edge back to the earlier step, labeled with its condition ("Change requested"). Show a step that repeats for each item once, in a loop or with "for each" in its label, not once per item.
 - If one column passes about 12 nodes, the diagram gets too tall to read on one screen. Draw an overview with one node for each phase, and one detail diagram for each phase that needs it.
 - If a group has a name or a boundary (a team, a subnet, a container), draw a labeled box around it.
 - Avoid edge crossings. Reorder the elements before you add bends. If two edges must cross, make the crossing at a right angle.
@@ -84,7 +84,7 @@ Before you write draw.io XML, read [references/drawio-xml.md](references/drawio-
 
 For Mermaid:
 
-1. Render the diagram to a PNG and look at the image: `mmdc -i diagram.mmd -o diagram.png -s 2`. If `mmdc` is not installed and Node.js is, run `npx -y @mermaid-js/mermaid-cli@12.2.0` with the same flags. The first run downloads a headless browser. For a block inside a Markdown file, copy the block to a `.mmd` file first.
+1. Render the diagram to a PNG and look at the image: `mmdc -i diagram.mmd -o diagram.png -s 2`. If `mmdc` is not installed and Node.js is, run `npx -y @mermaid-js/mermaid-cli@12.2.0` with the same flags. The first run downloads a headless browser. For blocks inside a Markdown file, run `mmdc -i doc.md -o /tmp/out.md -e png -s 2`: it renders each block to `/tmp/out-1.png`, `/tmp/out-2.png`, and so on.
 2. If the render fails, read the first line of the error: it names the tokens that the parser expected. Ignore the stack trace lines that start with `at`. Look for crossings, edges through nodes, and labels on lines in the image, and fix them with the direction, the order, or subgraphs.
 3. If you cannot render, read the code against the gotchas of the reference: quoted labels, no `end` as an id, and one `end` for each block.
 
@@ -102,12 +102,14 @@ For draw.io:
 For both:
 
 1. Read the diagram against the question of step 1. If an element does not help to answer it, remove it.
-2. If the user asks for a change, change only what they asked for, and keep the ids and positions of the other elements.
+2. Walk the source and the render side by side, step by step, and make sure that the order matches.
+3. If the user asks for a change, change only what they asked for, and keep the ids and positions of the other elements.
 
 ## Gotchas
 
 - A diagram generated from a description often has elements that the system does not have. Make sure that each element exists in the source.
 - Keep the order and the steps of the source, also when the source is vague. Do not reorder steps to make a cleaner drawing. Name the ambiguity in the reply.
+- GitHub, GitLab, and wikis often run an older Mermaid than the local renderer. Since Mermaid 12, the default layout is ELK, so a local render of a flowchart, state, class, or ER diagram can differ from the one on the target. If the target is not Mermaid 12 or is unknown, check these types with `layout: dagre` and use only syntax that the target supports.
 - In Mermaid, an unquoted label with parentheses, a colon, or a comma breaks the diagram, and `end` as a node id closes the block.
 - draw.io ignores an unknown or misspelled style key with no error. Copy style keys from the reference.
 - An unescaped `&`, `<`, or `>` in a label breaks the whole file. With `html=1`, the label HTML must be XML-escaped.
