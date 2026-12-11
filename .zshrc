@@ -70,3 +70,6 @@ sync-dotfiles() {
 
 znap source zdharma-continuum/fast-syntax-highlighting
 
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"

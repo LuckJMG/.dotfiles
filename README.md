@@ -10,6 +10,7 @@ Personal development environment configuration for Linux.
 ## Tools
 - **[Ghostty](https://ghostty.org/):** Fast, native, feature-rich terminal emulator. Main terminal on Linux.
 - **[Neovim](https://neovim.io/):** Modern modal editor with [my config](https://github.com/LuckJMG/Neovim-Config).
+- **[OpenCode](https://opencode.ai/):** Terminal coding agent. Configured for free models only.
 - **[znap](https://github.com/marlonrichert/zsh-snap):** A fast plugin manager for zsh.
 - **[zsh](https://www.zsh.org/):** Modern interactive shell.
 
@@ -72,11 +73,17 @@ git clone https://github.com/LuckJMG/.dotfiles.git $HOME/.dotfiles
 git clone https://github.com/LuckJMG/Neovim-Config.git $HOME/.config/nvim
 ```
 
-Backup any configuration file that already exists (`.zshrc` and `.config/nvim`), then `cd` to the repository and `stow` the dotfiles to access the configuration.
+Backup any configuration file that already exists (`.zshrc`, `.config/nvim`, and `.config/opencode`), then `cd` to the repository and `stow` the dotfiles to access the configuration.
 
 ```sh
 cd $HOME/.dotfiles
 stow .
+```
+
+Link the shared agent config. OpenCode and Claude read their instructions, skills, and commands from it.
+
+```sh
+link-agents
 ```
 
 Don't forget to set `zsh` as your default shell and replace the current instance with it.
@@ -90,7 +97,7 @@ exec zsh
 - `.config/ghostty/`, Ghostty terminal config (Nord theme, FiraCode Nerd Font).
 - `.config/opencode/`, OpenCode config. `opencode.json` sets the free models and the subagents, `cli.json` sets the terminal keybinds.
 - `.config/nvim/`, [my config](https://github.com/LuckJMG/Neovim-Config) of nvim.
-- `agents/`, shared agent config (`AGENTS.md`, `skills/`, `commands/`) for Claude and Antigravity. Not stowed. Run `link-agents` (alias for `lib/link-agents.sh`) to link it.
+- `agents/`, shared agent config (`AGENTS.md`, `skills/`, `commands/`) for Claude, Antigravity, and OpenCode. Not stowed. Run `link-agents` (alias for `lib/link-agents.sh`) to link it.
 - `.gitconfig`, git configuration.
 - `.zshrc`, zsh configuration.
 
