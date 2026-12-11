@@ -39,7 +39,7 @@ Personal development environment configuration for Linux.
 
 ## Agent Skills
 
-Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and Antigravity.
+Skills live in `agents/skills/`. Run `link-agents` to link them into Claude, Antigravity, and OpenCode.
 
 - `audit`: Scan code for one kind of problem, report, then apply the approved findings.
 - `coding-practices`: Least-code, locality, comment, test, design, and debugging rules, based on [ponytail](https://github.com/DietrichGebert/ponytail), [Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/), [Don't Write Comments](https://www.youtube.com/watch?v=Bf7vDBBOBUA), and "The Pragmatic Programmer". `AGENTS.md` loads it for all code work.
@@ -56,7 +56,7 @@ Skills live in `agents/skills/`. Run `link-agents` to link them into Claude and 
 
 ## Agent Commands
 
-Commands live in `agents/commands/` and are linked only into Claude. Run each one with its name after a slash.
+Commands live in `agents/commands/` and are linked into Claude and OpenCode. Run each one with its name after a slash.
 
 - `analytical-report`: Write an analytical report that answers one question with data. It adds the data sections to `engaging-read`.
 - `overengineering-audit`: Find over-engineered code, report what to cut, and apply the approved cuts.
@@ -88,6 +88,7 @@ exec zsh
 
 ## Project Structure
 - `.config/ghostty/`, Ghostty terminal config (Nord theme, FiraCode Nerd Font).
+- `.config/opencode/`, OpenCode config. `opencode.json` sets the free models and the subagents, `cli.json` sets the terminal keybinds.
 - `.config/nvim/`, [my config](https://github.com/LuckJMG/Neovim-Config) of nvim.
 - `agents/`, shared agent config (`AGENTS.md`, `skills/`, `commands/`) for Claude and Antigravity. Not stowed. Run `link-agents` (alias for `lib/link-agents.sh`) to link it.
 - `.gitconfig`, git configuration.

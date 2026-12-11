@@ -19,3 +19,8 @@ for s in "$A"/skills/*/; do link "${s%/}" "$HOME/.claude/skills/$(basename "$s")
 link "$A/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
 link "$A/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 link "$A/skills"    "$HOME/.gemini/config/skills"
+
+# OpenCode: it reads ~/.claude, but these links keep it working without Claude.
+link "$A/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+link "$A/skills"    "$HOME/.config/opencode/skills"
+link "$A/commands"  "$HOME/.config/opencode/commands"
