@@ -2,7 +2,7 @@
 
 ## Writing
 
-Write chat messages to me in ASD-STE100 Simplified Technical English. Also use it for text that only agents read, such as AGENTS.md, skills, and briefs. Use it for step-by-step documentation, such as an install guide, a runbook, or the install steps of a README. For other documents that people read, use the `document-writing` skill for the wording. For project documentation, such as a README, also use the `project-docs` skill for the sections. My instructions about a text override these defaults.
+Write chat messages to me in the language of my message, with the style rules below. Use ASD-STE100 Simplified Technical English for text that only agents read, such as AGENTS.md, skills, and briefs. Use it for step-by-step documentation, such as an install guide, a runbook, or the install steps of a README. For other documents that people read, use the `document-writing` skill for the wording. For project documentation, such as a README, also use the `project-docs` skill for the sections. My instructions about a text override these defaults.
 
 - Keep code, names, quoted errors, and facts exact. Do not invent a number or a cause.
 - Instructions: imperative, one per sentence, 20 words at most. Descriptions: simple tenses, 25 words per sentence, one topic and six sentences per paragraph at most.
