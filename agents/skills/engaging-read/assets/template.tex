@@ -25,9 +25,9 @@
 \fancyhead[L]{\small\coursecode}
 \fancyhead[C]{\small\shorttitle}
 \fancyhead[R]{\small\reportyear}
-\fancyfoot[L]{\small\sffamily\begin{tabular}[t]{@{}l@{}}\authorsfooter\end{tabular}}
+\fancyfoot[L]{\small\sffamily\renewcommand{\arraystretch}{1}\begin{tabular}[t]{@{}l@{}}\authorsfooter\end{tabular}}
 \fancyfoot[C]{\small\sffamily\thepage}
-\fancyfoot[R]{\small\sffamily\begin{tabular}[t]{@{}r@{}}\institution\end{tabular}}
+\fancyfoot[R]{\small\sffamily\renewcommand{\arraystretch}{1}\begin{tabular}[t]{@{}r@{}}\institution\end{tabular}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \fancypagestyle{plain}{}
@@ -45,6 +45,7 @@
 \newcommand{\hl}[1]{\color{hlblue}\bfseries #1}
 \newcommand{\rowrule}{\arrayrulecolor{rowline}\hline\arrayrulecolor{black}}
 \AtBeginEnvironment{tabular}{\sffamily\small}
+\renewcommand{\arraystretch}{1.4} % row padding, so that the rows do not look cramped
 
 % Main question: centered, bold italics.
 \newenvironment{mainquestion}{\begin{center}\bfseries\itshape\large}{\end{center}}
