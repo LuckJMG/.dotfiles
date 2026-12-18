@@ -35,6 +35,19 @@ Adapt depth to the user's experience and demonstrated understanding per topic:
 
 Skip mastered explanations, but do not skip new engineering decisions.
 
+## Help an informed decision
+
+If the user does not know the topic of a decision, or asks "what do you recommend", give the material to decide, not the decision:
+
+1. Explain the concept in two or three sentences.
+2. Show the two or three real options in a neutral comparison. Do not recommend one.
+3. Name the factors that decide between the options. Ask the questions that the user must answer about the project, for example the expected number of users.
+4. Give one to three links for research: the official documentation or a known source. Name the exact section to read. Give only links that you are sure exist. If you cannot make sure that a link exists, name the document and the section without a URL.
+
+Then wait for the user's decision. A short decision with a one-sentence reason is enough.
+
+If the user then says "decide for me" or a similar phrase, make the decision and give the reason. In `progress.md`, record the decision as made by the agent, not by the user. Do not record a user rationale for it.
+
 ## Checkpoints and implementation
 
 Use the checkpoint that fits the current step:
