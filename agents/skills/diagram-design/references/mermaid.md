@@ -63,6 +63,12 @@ class pay,approve focus
 - Define classes once at the end, and assign them with `class id1,id2 name` or `id:::name`.
 - Line styles: `-->` solid, `-.->` dotted, `==>` thick, `---` no arrowhead. Edge label: `A -- "text" --> B` or `A -->|text| B`. Style one edge by its position in the code: `linkStyle 2 stroke:#b85450`.
 - Theme: `neutral` for black and white print. To set the palette for the whole diagram, use `theme: base` with `themeVariables`. They work only with `base`, and only with hex colors (`"#dae8fc"`, not `blue`).
+- Edge labels: by default, Mermaid draws a tight grey box behind each edge label. To show the label with no visible box and a gap in the line, add this line under `config:` in the frontmatter, with the page color:
+
+  ```yaml
+  themeCSS: ".edgeLabel, .edgeLabel p, .labelBkg { background-color: #ffffff !important; } .edgeLabel p { padding: 2px 6px; }"
+  ```
+
 - `look: handDrawn` gives a sketch style. Use it only if the user asks for a draft look.
 
 ## Syntax by type

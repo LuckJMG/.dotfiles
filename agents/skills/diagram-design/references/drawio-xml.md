@@ -55,7 +55,7 @@
 | Arrow heads | `endArrow=classic|block|open|none;startArrow=...;endFill=0` (outline marker) |
 | ER crow's foot | `endArrow=ERmany;startArrow=ERmandOne;` and the other ER markers |
 | UML inheritance, composition, aggregation | `endArrow=block;endFill=0;`, `endArrow=diamondThin;endFill=1;`, `endArrow=diamondThin;endFill=0;` |
-| Label background over a line | `labelBackgroundColor=#ffffff;` |
+| Edge label with no visible box | `labelBackgroundColor=#ffffff;labelPadding=2 6;` with the page color. An older draw.io ignores `labelPadding`. |
 | Container that moves its children | `container=1;` or `swimlane;startSize=30;` |
 | Text only | `text;html=1;align=center;verticalAlign=middle;` |
 | Fill, line, font | `fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;fontSize=12;` |

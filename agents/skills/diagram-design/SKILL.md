@@ -55,6 +55,7 @@ If the type has a standard notation, read [references/diagram-types.md](referenc
 - If a group has a name or a boundary (a team, a subnet, a container), draw a labeled box around it.
 - Avoid edge crossings. Reorder the elements before you add bends. If two edges must cross, make the crossing at a right angle.
 - Draw no edge through a shape, and let no label overlap a line or a shape.
+- Show an edge label with no visible box. Give its background the page color and a padding of about 2 px by 6 px, so that the line stops before the text and does not touch it.
 
 In draw.io, you also place each shape: align shapes in rows and columns on a 10 px grid, give shapes of the same kind the same size, and leave at least 40 px between shapes. In Mermaid, the renderer places the nodes, and you control the layout with the direction, the order of declaration, and subgraphs.
 
