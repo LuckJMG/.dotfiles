@@ -33,6 +33,21 @@ Then write two items:
 
 If you cannot write the Big Idea, you do not know the message yet. Do not make the visual.
 
+## Choose the output format
+
+Choose the file format from the destination of the visual. If you do not know the destination, ask the user.
+
+| Destination | Format |
+|---|---|
+| A chat or app that renders HTML, such as T3 Code or an artifact page | Interactive HTML chart, for example Plotly or Vega-Lite, with tooltips |
+| Markdown file, such as a README, a wiki, or GitHub | PNG at 2x scale, linked with a relative path and alt text |
+| LaTeX or PDF report | Vector PDF or SVG, with the font of the report |
+| Slides | PNG at 2x scale or a native chart of the slide tool, static |
+| Email or a chat message, such as Slack | PNG at 2x scale, embedded |
+
+- An interactive chart must show its message with no hover or click. Use the tooltips only for detail that the reader explores.
+- If the destination cannot run scripts, do not send HTML. Send a PNG.
+
 ## Step 2: Choose the visual
 
 Use the visual that is easiest for the audience to read. Prefer a familiar type, so that the audience spends effort on the message and not on how to read the chart.
