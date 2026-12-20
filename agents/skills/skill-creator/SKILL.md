@@ -154,7 +154,7 @@ Read the execution trace, not only the output. Common causes of wasted steps:
 - Instructions that do not apply: the agent follows them anyway.
 - Too many options without a default.
 
-Revise the skill with all results, not only the failures. One pass of execute-then-revise gives a large improvement.
+Revise the skill with all results, not only the failures. One pass of execute-then-revise gives a large improvement. After each fix, run a new test that targets the fix before you report. An untested fix can break another part of the skill.
 
 For a deeper loop, use the reference files:
 
