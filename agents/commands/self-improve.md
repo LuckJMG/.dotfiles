@@ -136,7 +136,9 @@ Keep each cell to one line. Write the Proposal as the exact rule text or a one-l
 
 End the items with one line that gives the number of items and groups, for example `total: 5 items across 3 groups.`
 
-Then print a section for the items that step 4 dropped. Start it with one sentence: these findings are not proposed, and the user can apply one by its ID. Number the items `D1`, `D2`, and so on, across the whole section. Put them in one table for each reason, and print only the tables that have items:
+Then print one line with the number of items that step 4 dropped, and say that the user can ask to see them. Do not list them in the report.
+
+If the user asks to see the dropped items, number them `D1`, `D2`, and so on. Print one table for each reason, and print only the tables that have items:
 
 | Reason | Detail column |
 |---|---|
@@ -147,17 +149,9 @@ Then print a section for the items that step 4 dropped. Start it with one senten
 | Below the cut | The number of threads |
 | Other | The reason in a few words |
 
-```
-### Already fixed or removed in a commit
+Keep each Finding to a few words. Do not list the findings of the skip list, the items that the keep rule of step 4.2 dropped, or the items below the cut that occur in only one thread. Give their number in one line.
 
-| # | Finding | Commit |
-|---|---------|--------|
-| D1 | No arrows on chart labels | d60e6aa |
-```
-
-Keep each Finding to a few words. Name the Detail column by its content, for example "Commit". Do not list the findings of the skip list. Do not list the items that the keep rule of step 4.2 dropped, or the items below the cut that occur in only one thread. End the section with one line that gives their number, for example "Also dropped: 8 findings from one thread each."
-
-If no item is kept, print `No new patterns.` in the language of the user, then the section of dropped items if it has any.
+If no item is kept, print `No new patterns.` in the language of the user, and the line with the number of dropped items.
 
 ## 6. Save the range
 
@@ -165,7 +159,7 @@ Write the start time from step 1 to `~/.local/state/self-improve/last-run`. Crea
 
 ## 7. Wait for approval
 
-Ask which items to apply. Accept `all`, a list of IDs (`1.1 2.3 D4`), a group number, or `none`. A dropped item that the user picks becomes an item, and you choose its tag. Do not change a file before the user answers. Append each item that the user does not approve to `~/.local/state/self-improve/rejected` as `<date> <statement>`, so that later runs do not propose it again. If the user asks to change an item, change it and ask again.
+Ask which items to apply. Accept `all`, a list of IDs (`1.1 2.3`), a group number, or `none`. If the user asked to see the dropped items, also accept their IDs (`D4`). A dropped item that the user picks becomes an item, and you choose its tag. Do not change a file before the user answers. Append each item that the user does not approve to `~/.local/state/self-improve/rejected` as `<date> <statement>`, so that later runs do not propose it again. If the user asks to change an item, change it and ask again.
 
 ## 8. Apply
 
