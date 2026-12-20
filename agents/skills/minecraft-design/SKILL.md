@@ -8,7 +8,7 @@ metadata:
 
 # Minecraft design
 
-This skill applies the guiding principles of Jens Bergensten (Jeb), lead designer of Minecraft, to mod design. The booklet says that the rules are for the vanilla game and that the team breaks them sometimes. It also says that other projects must know why and when they break a rule. A good break gives value and is intentional. Thus, this skill does not forbid a feature. It makes each break of a rule visible and intentional.
+This skill applies the guiding design principles of vanilla Minecraft to mod design. The rules are for the vanilla game, and the Minecraft team breaks them sometimes. The source also says that other projects must know why and when they break a rule. A good break gives value and is intentional. Thus, this skill does not forbid a feature. It makes each break of a rule visible and intentional.
 
 ## Workflow
 
@@ -31,7 +31,7 @@ Write three to five sentences from the view of the player: what the player sees,
 
 ### 3. Find the pillars that the feature serves
 
-The booklet names ten pillars of what Minecraft is. A good feature serves at least one pillar and harms none. A feature harms a pillar when it removes what the player gets from it, for example a coordinate menu removes the curiosity of exploration. Name the pillars that the feature serves. If it serves none, tell the user, because the feature then has no clear reason to exist.
+Minecraft has ten pillars. A good feature serves at least one pillar and harms none. A feature harms a pillar when it removes what the player gets from it, for example a coordinate menu removes the curiosity of exploration. Name the pillars that the feature serves. If it serves none, tell the user, because the feature then has no clear reason to exist.
 
 | Pillar | What the player gets |
 |---|---|
@@ -65,10 +65,12 @@ Use the template in the "Output template" section.
 - One block at a time. Each player action interacts with one block: break one block, pull one lever, till one block. One action can affect many blocks (a tree grows, TNT explodes, redstone runs), but it starts from one interaction. Reject copy-paste, building templates, area fill, and similar convenience tools. Why: an observer must understand what another player does, and must be able to help. Instant buildings break shared building.
 - The players build the world. Villages do not grow by themselves and villagers do not build. If the village needs a wall, the players build it. The game offers a setting. The players decide what happens, when, and where. Reject mobs or systems that build structures for the player.
 - Minecraft is not an editor. The game is breaking and placing blocks, finding treasure, hoarding items, and defeating the nightly monsters. Game rules, command blocks, and config pages must not take over the core of the game. Tools for map makers are acceptable when they serve players who make experiences for other players.
-- You are not wearing a HUD. Show information through objects in the world, not text messages or a heads-up display. Vanilla precedents: map, compass, clock. Jeb opposes the debug screen: players must not need coordinates, block states, or light levels. If such data matters to play, design an in-world tool for it.
-- Call out effects, not numbers. A rule must have a clear and specific purpose. Show a difference as a new behavior, not as a hidden stat. Jeb took this from Blood Bowl, where a Catcher has the same stats as a Lineman plus a "Catch" skill.
+- You are not wearing a HUD. Show information through objects in the world, not text messages or a heads-up display. Vanilla precedents: map, compass, clock. Avoid a dependence on the debug screen: players must not need coordinates, block states, or light levels. If such data matters to play, design an in-world tool for it.
+- Call out effects, not numbers. A rule must have a clear and specific purpose. Show a difference as a new behavior, not as a hidden stat. The idea comes from Blood Bowl, where a Catcher has the same stats as a Lineman plus a "Catch" skill.
 
 ### Progression and balance
+
+- Connect each new mechanic to the mechanics that exist. A feature that touches no other system feels bolted on. Ask: which existing blocks, items, mobs, or systems react to it, and which does it react to? Look at redstone, hoppers, farming, brewing, enchanting, trading, mob behavior, and world generation. Vanilla precedents: observers detect block updates of any block, villagers take jobs from workstation blocks, bees pollinate crops and feed honey to redstone through dispensers. Aim for links in both directions, so that players find combinations and the world feels alive.
 
 - Not quite an RPG. The player character does not develop skills over time. Only the items carried and the player's knowledge define what a player can do. Experience levels are enchanting levels, a currency to improve equipment, not character levels. Reject skill trees, character stats, and class systems in a vanilla-style mod.
 - New features respect existing ones. "Different" is more interesting than "better", for mechanics and for power. Do not add a new tier above netherite only to be stronger. Example: End cities and ocean monuments differ in mood and gameplay, not in power.
@@ -87,6 +89,7 @@ Use the template in the "Output template" section.
   - Endermen take only natural, plentiful blocks such as dirt and stone.
   - Iron golems ignore creepers, because an attack would make a creeper destroy buildings with no player present.
 - Death is real. Design for Hardcore difficulty. A mechanic must not depend on respawn. An achievement for a spectacular death was rejected, because in Hardcore it ends the run.
+- Design for Peaceful difficulty too. Peaceful has no hostile mobs, and many players build there. A Peaceful player must be able to get a new block or item, or a replacement source, and the mechanic must still make sense without monsters. Vanilla precedent: animals stay friendly so that they work on Peaceful. If a reward needs a hostile mob, give a second source, such as trade, loot in a structure, or a craft.
 
 ### World and exploration
 
@@ -138,7 +141,7 @@ Use the template in the "Output template" section.
 
 ## Gotchas
 
-- Jeb's booklet puts mods outside its scope. Do not tell the user that a mod "violates" Minecraft. Say that the feature differs from vanilla, and ask if the difference is intentional.
+- The source puts mods outside its scope. Do not tell the user that a mod "violates" Minecraft. Say that the feature differs from vanilla, and ask if the difference is intentional.
 - Experience levels are not RPG levels. Do not use XP as proof that Minecraft has character progression.
 - A mod config screen, a command, or a keybind that shows data is HUD and editor territory. Ask for an in-world item or block first.
 - A mob that targets player builds on its own (a block-breaking raid, a griefing mob) conflicts with fairness, also if it is hostile only at night. Limit it to natural, plentiful blocks, or make the player start the event.
