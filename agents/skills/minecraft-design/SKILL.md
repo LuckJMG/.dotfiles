@@ -2,7 +2,7 @@
 name: minecraft-design
 description: Design, critique, or rework Minecraft mod features, add-ons, data packs, and spin-off ideas so that they follow the game design philosophy of vanilla Minecraft. Use when the user pitches or plans a new block, item, mob, biome, structure, dimension, mechanic, boss, progression, or UI for Minecraft, asks if an idea "feels like Minecraft" or "feels vanilla", wants a vanilla-style or "Vanilla+" mod, or asks why Mojang made a design choice, even if the user does not say "design". Do not use it for the code of a mod loader (Fabric, Forge, NeoForge) or for build, texture, or command questions without a design decision.
 metadata:
-  sources: "Jens Bergensten, Minecraft Game Design (Mojang internal booklet, first edition 2019)"
+  sources: "Jens Bergensten, Minecraft Game Design (Mojang internal booklet, first edition 2019); Minecraft Wiki, https://minecraft.wiki (Java Edition, checked December 2026)"
   version: "1.0"
 ---
 
