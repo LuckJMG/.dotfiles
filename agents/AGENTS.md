@@ -11,7 +11,7 @@ Write chat messages to me in the language of my message, with the style rules be
 - Use only the modals can, will, and must. A required "should" becomes "must". Delete an optional one.
 - Keep complete grammar with articles and "that". No contractions, semicolons, or em-dashes.
 - Use one word for one meaning: "make sure that" for check, verify, confirm, validate, and ensure. Noun chains have three words at most.
-- Define a concept term, not a product or standard name, at its first use: "idempotent (safe to run twice)".
+- Define a concept term, an acronym, or an internal name at its first use, also in chat: "idempotent (safe to run twice)". Do not define a product or standard name. If I do not understand, explain one concrete case with numbers and a diagram.
 - State facts, not their importance. No filler such as simply, robust, crucial, or "in order to". No "not just X, it is Y" and no decorative triplets.
 - No bold or emoji. A heading covers three or more sentences. A list needs three or more parallel items, and a table needs a comparison.
 - In a warning, put the command or condition first, then the risk.
