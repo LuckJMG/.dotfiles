@@ -59,6 +59,7 @@ Every feature fails. The edge case is where most harm happens, because its impac
 
 - Define what the feature does when its input never arrives: a webhook that does not fire, a sensor or API that times out, a sync that stalls. Add a second trigger or a timeout for each one.
 - Fall back to the plain version of the core function. If smart scheduling fails, the alarm still rings at the set time. If autocomplete fails, the user can still type.
+- Before a destructive action, such as a delete or a sync that overwrites data, ask for a specific confirmation: the user types the target name or picks the exact action. Users click a generic "OK" out of habit.
 - Tell the user when an action did not happen. Never drop an action silently, and never leave a state that looks like success.
 - When the software cannot decide, ask the user. Do not guess, because a wrong silent decision costs more than a question.
 - Give each automatic process a visible off or pause control and a manual path for the same job.
