@@ -78,8 +78,13 @@ Return format. Give one item for each finding:
 
 ## 4. Merge
 
-1. Merge the items of all subagents that state the same rule or need. Add their thread counts.
-2. Count a feedback memory as one thread, with `memory: <project>/<file>` as its evidence. Give it kind 2. If a thread in the batch states the same rule on the UTC day of the file mtime, count the two as one thread. Keep an item if it occurs in two or more threads, or two or more times in one thread. Also keep a single-thread item if one of its kinds is 2, 3, or 6, because the user states a standing rule once and expects it to hold. Also keep a request to change the agent configuration, such as "add this skill", if the change is not in `~/.dotfiles/agents`.
+1. Merge the items of all subagents that state the same rule or need. Add their thread counts, and count a thread that shows two merged items once.
+2. Count a feedback memory as one thread, with `memory: <project>/<file>` as its evidence. Give it kind 2. If a thread in the batch states the same rule on the UTC day of the file mtime, count the two as one thread. Keep an item only if one of these is true:
+   - It occurs in two or more threads.
+   - The user states it as a rule for all future work (kind 2).
+   - The user asks for a change to the agent configuration, such as "add this skill", and the change is not in `~/.dotfiles/agents`.
+
+   Repeats in one thread are usually fixes for one task. They do not keep an item alone.
 3. Drop an item that matches a line in `rejected`, unless a thread after the date of that line shows it again.
 4. For each item that names a file in "Covered by", read that file. If the file states the rule and the agents obeyed it, drop the item. If the agents did not obey it, keep the item as kind 6. If the file states the opposite rule, keep the item, and make the Proposal change that rule.
 5. The user often asks for a fix in the same thread, and the agent applies it. Run `git -C ~/.dotfiles log --oneline --since=<range start> -- agents` once. For all messages, drop `--since`. Match each item about a file to the commit subjects first. Read or grep the file only if no subject matches. If the fix is there, drop the item. If only part of the fix is there, keep the rest as the item.
@@ -96,9 +101,14 @@ Return format. Give one item for each finding:
 
 A rule for every task goes in AGENTS.md. A rule for one kind of task goes in the skill of that task. A behavior that must happen every time, without exceptions, goes in `harness`.
 
+7. Cut the noise. The configuration must stay short and hold only what changes the result of many tasks. A detail of one task, one screen, or one document is noise.
+   - Merge related items into one rule before the cap, even if step 4.1 kept them apart. For example, "answer a question and change nothing" and "change only what I ask" become one rule about scope. Count a thread that shows both once. Prefer a change to an existing rule over a new rule.
+   - Drop an item if an agent that follows the current configuration would rarely make the mistake again.
+   - Keep at most 3 `agents-md` items and at most 10 items in total. Keep the items with the most threads, then the most times. Drop the rest with the reason "Below the cut".
+
 ## 5. Report
 
-The examples below are in English. Write all the report text in the language of the user, also the headings, the column names, the directions, and the total line. Keep the tag names in English. Keep the quoted rule text of a Proposal in the language of its target file.
+The examples below are in English. Write all the report text in the language of the user, also the headings, every column name, the directions, and the total line. For example, in Spanish write "Propuesta", not "Proposal". Keep the tag names in English. Keep the quoted rule text of a Proposal in the language of its target file.
 
 Print one table for each tag, in the order of the tag table. Print only the tags that have items. Number the printed groups 1, 2, 3 in that order, and number each item in its group, for example `2.3`. In a group, put the item with the most threads first, then the item with the most times. Keep a tie in any order. In each group heading, give the tag and what it changes, in a few words.
 
@@ -134,6 +144,7 @@ Then print a section for the items that step 4 dropped. Start it with one senten
 | Already fixed or removed in a commit | The commit hash |
 | Older than the rule that fixes it | The commit hash of the rule |
 | Rejected before | The date of the line in `rejected` |
+| Below the cut | The number of threads |
 | Other | The reason in a few words |
 
 ```
@@ -144,7 +155,7 @@ Then print a section for the items that step 4 dropped. Start it with one senten
 | D1 | No arrows on chart labels | d60e6aa |
 ```
 
-Keep each Finding to a few words. Name the Detail column by its content, for example "Commit". Do not list the findings of the skip list.
+Keep each Finding to a few words. Name the Detail column by its content, for example "Commit". Do not list the findings of the skip list. Do not list the items that the keep rule of step 4.2 dropped, or the items below the cut that occur in only one thread. End the section with one line that gives their number, for example "Also dropped: 8 findings from one thread each."
 
 If no item is kept, print `No new patterns.` in the language of the user, then the section of dropped items if it has any.
 
