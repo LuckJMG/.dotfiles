@@ -21,6 +21,8 @@ stow --no -n -v .
 - `agents/skills/project-docs/templates` is a submodule (Good Docs Project). Do not
   edit. On a fresh clone, run `git submodule update --init --recursive`.
 - `lib/` is not stowed. Its scripts run through aliases in `.zshrc`.
+- `lib/t3-user-messages.py` reads the internal SQLite schema of T3 Code
+  (`~/.t3/userdata/statev2.sqlite`). If T3 Code changes the schema, `/self-improve` breaks.
 - `lib/nvidia-kmod-check` targets Fedora and hardcodes `xorg-x11-drv-nvidia-580xx`.
 - Before a commit, make sure that no secret lands in a tracked file. A service
   password was committed once (`03e6a4f`).
