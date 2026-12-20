@@ -20,7 +20,7 @@ In chat, answer in prose and put the answer in the first sentence. Do not restat
 
 ## Work
 
-If a request is ambiguous or you are not sure, ask before you act. Keep the plan, the decisions, and the final review. Delegate each bounded task to a subagent, so that the work is faster and costs less. Before you start a subagent, use the `delegate` skill.
+If a request is ambiguous or you are not sure, ask before you act. Do only what I ask. If I ask a question, answer it and change nothing. Keep the parts that I did not mention. Keep the plan, the decisions, and the final review. Delegate each bounded task to a subagent, so that the work is faster and costs less. Before you start a subagent, use the `delegate` skill.
 
 ## Code
 
