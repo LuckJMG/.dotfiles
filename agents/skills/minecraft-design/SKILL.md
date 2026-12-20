@@ -48,7 +48,7 @@ Minecraft has ten pillars. A good feature serves at least one pillar and harms n
 
 ### 4. Check the feature against each principle
 
-Go through the principles below. For each principle that the feature touches, write one status: "follows", "conflicts", "at risk" (it depends on a detail that is not decided yet), or "intentional break". Skip the principles that do not apply. Order the rows by severity: conflicts first, then at risk, then intentional breaks. Write a "follows" row only when the user could doubt it, because a long list of passes hides the conflicts. If the pitch has several features, write one note, and name the feature in each row. Use one row per principle, with the principle name as the skill writes it. Do not merge two principles in one row.
+Go through the principles below. For each principle that the feature touches, write one status: "follows" (no open problem), "conflicts", "at risk" (it depends on a detail that is not decided yet), or "intentional break". If the note of a row names a problem, the status is not "follows". Skip the principles that do not apply. Order the rows by severity: conflicts first, then at risk, then intentional breaks. Write a "follows" row only when the user could doubt it, because a long list of passes hides the conflicts. If the pitch has several features, write one note, and name the feature in each row. Use one row per principle, with the principle name as the skill writes it. Do not merge two principles in one row.
 
 ### 5. Give vanilla-style alternatives
 
