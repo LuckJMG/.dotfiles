@@ -98,19 +98,55 @@ A rule for every task goes in AGENTS.md. A rule for one kind of task goes in the
 
 ## 5. Report
 
-Print one table for each tag, in the order of the tag table. Print only the tags that have items. Number the printed groups 1, 2, 3 in that order, and number each item in its group, for example `2.3`. In a group, put the item with the most threads first, then the item with the most times.
+The examples below are in English. Write all the report text in the language of the user, also the headings, the column names, the directions, and the total line. Keep the tag names in English. Keep the quoted rule text of a Proposal in the language of its target file.
+
+Print one table for each tag, in the order of the tag table. Print only the tags that have items. Number the printed groups 1, 2, 3 in that order, and number each item in its group, for example `2.3`. In a group, put the item with the most threads first, then the item with the most times. Keep a tie in any order. In each group heading, give the tag and what it changes, in a few words.
+
+In the Why column, write each kind of the item as a word, not a number. Separate two or more kinds with commas:
+
+| Kind | Word |
+|---|---|
+| 1 | correction |
+| 2 | standing rule |
+| 3 | preference |
+| 4 | repeated workflow |
+| 5 | gap |
+| 6 | rule not obeyed |
 
 ```
-## 1. agents-md
+## 1. agents-md: rules in the global AGENTS.md
 
-| # | Kind | Target | Threads | Evidence | Proposal |
-|---|------|--------|---------|----------|----------|
-| 1.1 | 6 | agents/AGENTS.md, Git | 4 | "no hagas push" (3f2a91c0) | Add: "Push only when I ask." |
+| # | Proposal | Where | Why | Seen in | Evidence |
+|---|----------|-------|-----|---------|----------|
+| 1.1 | Add: "Push only when I ask." | AGENTS.md, Git | rule not obeyed | 4 threads | "no hagas push" (3f2a91c0) |
+| 1.2 | Add: "Name a project instruction file AGENTS.md." | AGENTS.md, Work | standing rule | 1 thread, 2 times | "/init make an AGENTS.md" (3d9e7665) |
 ```
 
-Keep each cell to one line. In Evidence, give the clearest quote and its thread id, or the memory path. Write the Proposal as the exact rule text or a one-line direction. Do not invent a count or a quote.
+Keep each cell to one line. Write the Proposal as the exact rule text or a one-line direction. In Where, give the file and its section, or the path of a new file. In Seen in, give the threads, and the times only if they are more than the threads. In Evidence, give the clearest quote and its thread id, or the memory path. Do not invent a count or a quote.
 
-End with `total: <M> items across <K> groups.` Then list the items that step 4 dropped as `D1`, `D2`, and so on, one line each, with the reason in five words or fewer. Do not list the findings of the skip list. If more than ten items share a reason, such as "fixed in a commit", put their IDs on one line. If you find nothing, print `No new patterns.` and go to step 6.
+End the items with one line that gives the number of items and groups, for example `total: 5 items across 3 groups.`
+
+Then print a section for the items that step 4 dropped. Start it with one sentence: these findings are not proposed, and the user can apply one by its ID. Number the items `D1`, `D2`, and so on, across the whole section. Put them in one table for each reason, and print only the tables that have items:
+
+| Reason | Detail column |
+|---|---|
+| Already in the configuration | The file and the section that state it |
+| Already fixed or removed in a commit | The commit hash |
+| Older than the rule that fixes it | The commit hash of the rule |
+| Rejected before | The date of the line in `rejected` |
+| Other | The reason in a few words |
+
+```
+### Already fixed or removed in a commit
+
+| # | Finding | Commit |
+|---|---------|--------|
+| D1 | No arrows on chart labels | d60e6aa |
+```
+
+Keep each Finding to a few words. Name the Detail column by its content, for example "Commit". Do not list the findings of the skip list.
+
+If no item is kept, print `No new patterns.` in the language of the user, then the section of dropped items if it has any.
 
 ## 6. Save the range
 
