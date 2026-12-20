@@ -23,7 +23,7 @@ Copy this checklist and mark each step:
 
 ### 1. Find the intent of the mod
 
-Ask the user one question if the answer is not clear: "Must this feel like vanilla, or does it break vanilla on purpose?" Examples of purposeful breaks: a tech mod with machines, a skyblock pack, an RPG modpack, a minigame server. If you cannot ask, assume that the mod must feel vanilla, and state the assumption in the design note. If the mod breaks vanilla on purpose, keep the check. Mark each conflict as an intentional break, not as an error, and write the reason in the design note.
+If the user states the intent, use it. If you cannot ask the user, assume that the mod must feel vanilla, and state the assumption in the design note. Otherwise, ask one question: "Must this feel like vanilla, or does it break vanilla on purpose?" Examples of purposeful breaks: a tech mod with machines, a skyblock pack, an RPG modpack, a minigame server. If the mod breaks vanilla on purpose, keep the check. Mark each conflict as an intentional break, not as an error, and write the reason in the design note.
 
 ### 2. Restate the feature as the player experiences it
 
@@ -52,7 +52,7 @@ Go through the principles below. For each principle that the feature touches, wr
 
 ### 5. Give vanilla-style alternatives
 
-For each conflict, give one alternative that keeps the goal of the feature and follows the principle. Use the vanilla precedents in the principles as models. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
+For each conflict, give one alternative that keeps the goal of the feature and follows the principle. Before you write the alternatives, read `references/precedents.md`. It lists vanilla precedents by design problem. Cite a precedent from the principles or from that file. If you cite another precedent and you are not sure that it exists in the game, write "(unverified)" after it, because a wrong precedent misleads the user. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
 
 ### 6. Write the design note
 
@@ -117,6 +117,9 @@ Use the template in the "Output template" section.
 
 ```markdown
 # <Feature name>
+
+## Assumptions
+<The intent of the mod and other assumptions. Write "None" if the user stated all.>
 
 ## Player view
 <Three to five sentences from step 2.>
