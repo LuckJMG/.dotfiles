@@ -52,7 +52,7 @@ Go through the principles below. For each principle that the feature touches, wr
 
 ### 5. Give vanilla-style alternatives
 
-For each conflict, give one alternative that keeps the goal of the feature and follows the principle. Before you write the alternatives, read `references/precedents.md`. It lists vanilla precedents by design problem. Cite a precedent from the principles or from that file. If you cite another precedent and you are not sure that it exists in the game, write "(unverified)" after it, because a wrong precedent misleads the user. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
+For each conflict, give one alternative that keeps the goal of the feature and follows the principle. Before you write the alternatives, read `references/precedents.md`. It lists vanilla precedents by design problem. Cite a precedent from the principles or from that file. If you state another vanilla fact, such as a precedent or how a mechanic works, and you are not sure of it, write "(unverified)" after it, because a wrong fact misleads the user. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
 
 ### 6. Write the design note
 
