@@ -70,6 +70,7 @@ If all elements compete for attention, the interface looks noisy. Hierarchy is t
 
 ## 4. Text
 
+- Show only the text that the user needs to act. Use short descriptive labels, and no acronyms or internal names. Standard units, such as KB/s, are fine. Put each error message next to the input that caused it. Extra text hides the content that matters.
 - Use a hand-picked type scale. A modular scale gives fractional values and too few UI sizes. Example scale in px:
 
   `12 14 16 18 20 24 30 36 48 60 72`
