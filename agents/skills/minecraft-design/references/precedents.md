@@ -15,6 +15,7 @@ Use these precedents as models for alternatives. Each entry is a vanilla feature
 - Cartographer villagers sell explorer maps to the ocean monument and the woodland mansion.
 - Shipwrecks and ocean ruins hold buried treasure maps.
 - The eye of ender flies toward the stronghold.
+- Bubble columns lead to underwater ruins.
 
 ## Let the player start a danger
 
@@ -54,6 +55,11 @@ Use these precedents as models for alternatives. Each entry is a vanilla feature
 - Gunpowder: from dungeon and desert pyramid chests.
 - Ender pearls: from cleric villager trades.
 - Bones: from fishing junk.
+
+## Replace a glitch with a feature
+
+- Booster tracks became powered rails.
+- The negative durability bug became the "unbreakable" item tag.
 
 ## Deepen progression instead of adding a tier
 

@@ -65,12 +65,12 @@ Use the template in the "Output template" section.
 - One block at a time. Each player action interacts with one block: break one block, pull one lever, till one block. One action can affect many blocks (a tree grows, TNT explodes, redstone runs), but it starts from one interaction. Reject copy-paste, building templates, area fill, and similar convenience tools. Why: an observer must understand what another player does, and must be able to help. Instant buildings break shared building.
 - The players build the world. Villages do not grow by themselves and villagers do not build. If the village needs a wall, the players build it. The game offers a setting. The players decide what happens, when, and where. Reject mobs or systems that build structures for the player.
 - Minecraft is not an editor. The game is breaking and placing blocks, finding treasure, hoarding items, and defeating the nightly monsters. Game rules, command blocks, and config pages must not take over the core of the game. Tools for map makers are acceptable when they serve players who make experiences for other players.
-- You are not wearing a HUD. Show information through objects in the world, not text messages or a heads-up display. Vanilla precedents: map, compass, clock. Avoid a dependence on the debug screen: players must not need coordinates, block states, or light levels. If such data matters to play, design an in-world tool for it.
+- You are not wearing a HUD. Show information through objects in the world, not text messages or a heads-up display. Avoid a dependence on the debug screen: players must not need coordinates, block states, or light levels. If such data matters to play, design an in-world tool for it.
 - Call out effects, not numbers. A rule must have a clear and specific purpose. Show a difference as a new behavior, not as a hidden stat. The idea comes from Blood Bowl, where a Catcher has the same stats as a Lineman plus a "Catch" skill.
 
 ### Progression and balance
 
-- Connect each new mechanic to the mechanics that exist. A feature that touches no other system feels bolted on. Ask: which existing blocks, items, mobs, or systems react to it, and which does it react to? Look at redstone, hoppers, farming, brewing, enchanting, trading, mob behavior, and world generation. Vanilla precedents: observers detect block updates of any block, villagers take jobs from workstation blocks, bees pollinate crops and feed honey to redstone through dispensers. Aim for links in both directions, so that players find combinations and the world feels alive.
+- Connect each new mechanic to the mechanics that exist. A feature that touches no other system feels bolted on. Ask: which existing blocks, items, mobs, or systems react to it, and which does it react to? Look at redstone, hoppers, farming, brewing, enchanting, trading, mob behavior, and world generation. Aim for links in both directions, so that players find combinations and the world feels alive.
 
 - Not quite an RPG. The player character does not develop skills over time. Only the items carried and the player's knowledge define what a player can do. Experience levels are enchanting levels, a currency to improve equipment, not character levels. Reject skill trees, character stats, and class systems in a vanilla-style mod.
 - New features respect existing ones. "Different" is more interesting than "better", for mechanics and for power. Do not add a new tier above netherite only to be stronger. Example: End cities and ocean monuments differ in mood and gameplay, not in power.
@@ -79,7 +79,7 @@ Use the template in the "Output template" section.
 - Design the reward, then the challenge. The beacon came first, the wither came after. A challenge is easier to design than a reward, because a challenge has less impact on game balance.
 - Assume that players automate. Players got the beacon pyramid from iron golem farms, not from grinding. Before you gate a reward behind a resource, ask how a farm can produce that resource.
 - Give challenges with adequate rewards. Keep the player active with new challenges, and make each reward worth the challenge.
-- Bugs are not features. Do not depend on undefined behavior. If players love a glitch, replace it with an intended feature. Vanilla precedents: booster tracks became powered rails, and negative durability became the "unbreakable" item tag.
+- Bugs are not features. Do not depend on undefined behavior. If players love a glitch, replace it with an intended feature.
 - Prefer the readable option. The redstone repeater got delays of 1, 2, 3, and 4 ticks. Other sets covered more delays with fewer repeaters, but 1 to 4 was easier to understand.
 
 ### Danger and fairness
@@ -93,7 +93,7 @@ Use the template in the "Output template" section.
 
 ### World and exploration
 
-- Finding things is fun. Searching for them is not. In an infinite world, all things exist somewhere, but random walking is frustrating. Reward exploration without making it a necessity, and give a reasonable way to find each new structure or biome. Vanilla precedents: explorer maps to the woodland mansion, the eye of ender, bubble columns that lead to underwater ruins.
+- Finding things is fun. Searching for them is not. In an infinite world, all things exist somewhere, but random walking is frustrating. Reward exploration without making it a necessity, and give a reasonable way to find each new structure or biome.
 - Expand in all directions. Minecraft appeals to many player types. Keep features broad and let the community go deep into favorite topics.
 
 ### Creatures
@@ -115,11 +115,13 @@ Use the template in the "Output template" section.
 
 ## Output template
 
+Omit a section that has no content, for example Assumptions when the user stated the intent, or Changes when nothing conflicts. Do not write "None".
+
 ```markdown
 # <Feature name>
 
 ## Assumptions
-<The intent of the mod and other assumptions. Write "None" if the user stated all.>
+<The intent of the mod and other assumptions.>
 
 ## Player view
 <Three to five sentences from step 2.>
@@ -136,7 +138,7 @@ Use the template in the "Output template" section.
 1. <Conflict> -> <vanilla-style alternative> (precedent: <vanilla example>)
 
 ## Intentional breaks
-<Each break with the reason and the value it gives. Write "None" if there are none.>
+<Each break with the reason and the value it gives.>
 
 ## Open questions
 <Questions for the user, for example the source of a reward or the farm risk.>
