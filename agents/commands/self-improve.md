@@ -9,7 +9,7 @@ Input: $ARGUMENTS
 
 ## Range
 
-The file `~/.local/state/self-improve/last-run` holds the ISO time of the last run.
+The file `~/.local/state/self-improve/last-run` holds the ISO time of the last run. The file `~/.local/state/self-improve/rejected` holds the items that the user rejected, one per line.
 
 | Input | Range |
 |---|---|
@@ -21,11 +21,12 @@ If the input fits no row, ask the user what it means.
 
 ## 1. Export
 
-1. Record the start time with `date -u +%Y-%m-%dT%H:%M:%S.000Z`.
-2. Run `python3 ~/.dotfiles/lib/t3-user-messages.py <scratch dir>/self-improve --since <time>`. For all messages, do not give `--since`.
-3. The script prints the number of threads and the path of each batch file. If it finds 0 threads, tell the user that no new conversations exist and stop.
+1. Use the scratchpad directory of the session as `<scratch dir>`. If you have none, use `mktemp -d`.
+2. Record the start time with `date -u +%Y-%m-%dT%H:%M:%S.000Z`.
+3. Run `python3 ~/.dotfiles/lib/t3-user-messages.py <scratch dir>/self-improve --since <range start>`. The range start is the time from the Range table. For all messages, do not give `--since`.
+4. The script prints the number of threads and the path of each batch file. If it finds 0 threads, tell the user that no new conversations exist. Stop, and do not do the other steps.
 
-Each batch holds whole threads. Each user message comes after the last 400 characters of the agent reply before it.
+Each batch holds whole threads. A thread starts with `=== <project> / <title> (<thread id>)`. A user message starts with `--- user <time>:`. Before it, `--- agent (end): ...` gives the last 400 characters of the agent reply.
 
 ## 2. Read the current configuration
 
@@ -34,15 +35,17 @@ Read these files, so that each proposal compares to what exists:
 - `~/.dotfiles/agents/AGENTS.md`, the global instructions of every agent on this machine.
 - The `name` and `description` of each `~/.dotfiles/agents/skills/*/SKILL.md`.
 - The `description` of each `~/.dotfiles/agents/commands/*.md`.
+- `~/.local/state/self-improve/rejected`, if it exists.
+- The memory files with `type: feedback` in `~/.claude/projects/*/memory/` that changed after the range start: `find ~/.claude/projects/*/memory -name '*.md' -newermt "$(date -d '<range start>' '+%Y-%m-%d %H:%M:%S')"`. For all messages, read all of them. Each holds a rule that the user gave in one project. If the rule names no file, tool, or convention of its project, it is a candidate for the shared configuration. Step 4 chooses its target.
 
 Read the full text of a skill or a command only when a finding is about it.
 
 ## 3. Analyze
 
-Give each batch file to one subagent. Run the subagents at the same time. Each brief must stand alone and contain:
+If the export gives one batch, analyze it yourself with the lists below. Otherwise, give each batch file to one subagent. Run the subagents at the same time. Each brief must stand alone and contain:
 
 - The path of the batch file and its format.
-- The text of AGENTS.md and the list of skills and commands with their descriptions.
+- The text of AGENTS.md, the list of skills and commands with their descriptions, and the feedback memories.
 - The hunt list and the skip list below.
 - The return format below.
 
@@ -59,23 +62,28 @@ Skip list. Do not report these:
 
 - The content of an answer, for example a recipe or a bug cause, unless it shows how the user wants agents to work.
 - Instructions that apply to only one task and have no future use.
+- Rules for one project only, such as its build or its citation style. They belong in the AGENTS.md of that project.
 - Instructions that the agent obeyed and that the configuration already states.
-- Messages in threads that ran `/self-improve`.
+- A question that the user asks the agent and did not decide yet, for example in a thread that is still open.
+- Threads that start with the `/self-improve` command. A thread that discusses the command is not skipped.
 
 Return format. Give one item for each finding:
 
-- Kind: the number from the hunt list.
+- Kind: the numbers from the hunt list that apply.
 - Statement: the rule or the need, in one sentence.
 - Evidence: up to three short quotes in the language of the user, each with its thread id and time.
 - Threads: the number of different threads that show it.
+- Times: the number of user messages that show it.
 - Covered by: the file that already covers it, or "none".
 
 ## 4. Merge
 
 1. Merge the items of all subagents that state the same rule or need. Add their thread counts.
-2. Keep an item if it occurs in two or more threads. Also keep a single item of kind 2, 3, or 6.
-3. For each item that names a file in "Covered by", read that file. If the file states the rule and the agents obeyed it, drop the item. If the agents did not obey it, keep the item as kind 6.
-4. Choose one target for each item:
+2. Count a feedback memory as one thread, with `memory: <project>/<file>` as its evidence. Give it kind 2. If a thread in the batch states the same rule on the UTC day of the file mtime, count the two as one thread. Keep an item if it occurs in two or more threads, or two or more times in one thread. Also keep a single-thread item if one of its kinds is 2, 3, or 6, because the user states a standing rule once and expects it to hold. Also keep a request to change the agent configuration, such as "add this skill", if the change is not in `~/.dotfiles/agents`.
+3. Drop an item that matches a line in `rejected`, unless a thread after the date of that line shows it again.
+4. For each item that names a file in "Covered by", read that file. If the file states the rule and the agents obeyed it, drop the item. If the agents did not obey it, keep the item as kind 6. If the file states the opposite rule, keep the item, and make the Proposal change that rule.
+5. The user often asks for a fix in the same thread, and the agent applies it. Run `git -C ~/.dotfiles log --oneline --since=<range start> -- agents` once. For all messages, drop `--since`. Match each item about a file to the commit subjects first. Read or grep the file only if no subject matches. If the fix is there, drop the item. If only part of the fix is there, keep the rest as the item.
+6. Choose one target for each item:
 
 | Tag | Target |
 |---|---|
@@ -90,19 +98,19 @@ A rule for every task goes in AGENTS.md. A rule for one kind of task goes in the
 
 ## 5. Report
 
-Print one table for each tag, in the order of the tag table. Print only the tags that have items. Number the groups 1, 2, 3, and number each item in its group, for example `2.3`. In a group, put the item with the most threads first.
+Print one table for each tag, in the order of the tag table. Print only the tags that have items. Number the printed groups 1, 2, 3 in that order, and number each item in its group, for example `2.3`. In a group, put the item with the most threads first, then the item with the most times.
 
 ```
 ## 1. agents-md
 
-| # | Target | Evidence | Proposal |
-|---|--------|----------|----------|
-| 1.1 | agents/AGENTS.md, Git | 4 threads: "no hagas push", "solo commit" | Add: "Push only when I ask." |
+| # | Kind | Target | Threads | Evidence | Proposal |
+|---|------|--------|---------|----------|----------|
+| 1.1 | 6 | agents/AGENTS.md, Git | 4 | "no hagas push" (3f2a91c0) | Add: "Push only when I ask." |
 ```
 
-Keep each cell to one line. Write the Proposal as the exact rule text or a one-line direction. Do not invent a count or a quote.
+Keep each cell to one line. In Evidence, give the clearest quote and its thread id, or the memory path. Write the Proposal as the exact rule text or a one-line direction. Do not invent a count or a quote.
 
-End with `total: <M> items across <K> groups.` If you find nothing, print `No new patterns.` and go to step 6.
+End with `total: <M> items across <K> groups.` Then list the items that step 4 dropped as `D1`, `D2`, and so on, one line each, with the reason in five words or fewer. Do not list the findings of the skip list. If more than ten items share a reason, such as "fixed in a commit", put their IDs on one line. If you find nothing, print `No new patterns.` and go to step 6.
 
 ## 6. Save the range
 
@@ -110,7 +118,7 @@ Write the start time from step 1 to `~/.local/state/self-improve/last-run`. Crea
 
 ## 7. Wait for approval
 
-Ask which items to apply. Accept `all`, a list of IDs (`1.1 2.3`), a group number, or `none`. Do not change a file before the user answers. If the user asks to change an item, change it and ask again.
+Ask which items to apply. Accept `all`, a list of IDs (`1.1 2.3 D4`), a group number, or `none`. A dropped item that the user picks becomes an item, and you choose its tag. Do not change a file before the user answers. Append each item that the user does not approve to `~/.local/state/self-improve/rejected` as `<date> <statement>`, so that later runs do not propose it again. If the user asks to change an item, change it and ask again.
 
 ## 8. Apply
 
@@ -126,3 +134,12 @@ After you add a skill or a command, run `sh ~/.dotfiles/lib/link-agents.sh`.
 Commit each approved item as one commit. Follow the commit conventions in `git log`. Do not push.
 
 Then print the applied items, the skipped items with the reason, and the commit hashes.
+
+## Gotchas
+
+- A subagent counts threads only in its own batch. The real count is the sum after the merge.
+- For a kind 6 item, the batch rarely shows why the agent did not obey the rule. Do not invent a cause. If the rule failed in two or more threads and a hook or a setting can force the behavior, propose `harness`. Otherwise, propose a clearer rule.
+- The agent reply in a batch is only its last 400 characters. If the reply breaks a rule, count it as evidence. If the reply does not show it, use the next user message.
+- Answers to the question tool of the agent appear as user messages: the question, then the chosen option. They are decisions for one task. Report them only if the same choice recurs.
+- A rule that exists only in a memory file is not covered. Memory loads only in its own project.
+- If you cannot start subagents, analyze the batches yourself, one at a time, with the same hunt list and skip list.
