@@ -50,6 +50,8 @@ If the user then says "decide for me" or a similar phrase, make the decision and
 
 ## Checkpoints and implementation
 
+Keep checkpoints for macro decisions: product scope, stack, data model, views, integrations, and formats. A decision is macro if it changes what the user or another system sees, or if it is costly to change later. Decide code-level details yourself, such as file layout, module splits, refactors, names, and the fields or routes that follow from an agreed design. Report them briefly in the Implementation report. If the macro decisions of a step are already agreed, go to the Implementation checkpoint without a Build checkpoint.
+
 Use the checkpoint that fits the current step:
 
 - Build checkpoint: ask how the user wants to approach the problem. Ask focused follow-ups only to resolve meaningful gaps.
