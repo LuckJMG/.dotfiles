@@ -52,7 +52,7 @@ Go through the principles below. For each principle that the feature touches, wr
 
 ### 5. Give vanilla-style alternatives
 
-For each conflict, give one alternative that keeps the goal of the feature and follows the principle. Before you write the alternatives, read `references/precedents.md`. It lists vanilla precedents by design problem. Cite a precedent from the principles or from that file. If no precedent fits, name the pattern that the alternative copies, for example "an item that changes its look with a state, like the clock", and say that no direct precedent exists. Do not force a precedent that does not fit. If you state another vanilla fact, such as a precedent or how a mechanic works, and you are not sure of it, write "(unverified)" after it, because a wrong fact misleads the user. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
+For each conflict, give one alternative that keeps the goal of the feature and follows the principle. The principles decide. A precedent only shows one way to follow a principle. Not every vanilla feature follows the principles, so check each precedent against them before you cite it. Before you write the alternatives, read `references/precedents.md`. It lists vanilla precedents by design problem. Cite a precedent from the principles or from that file. If no precedent fits, name the pattern that the alternative copies, for example "an item that changes its look with a state, like the clock", and say that no direct precedent exists. Do not force a precedent that does not fit. If you state another vanilla fact, such as a precedent or how a mechanic works, and you are not sure of it, write "(unverified)" after it, because a wrong fact misleads the user. The pattern is often the same: replace a menu, a number, or a convenience with an object in the world that the player finds, crafts, or builds.
 
 ### 6. Write the design note
 
@@ -145,6 +145,8 @@ Omit a section that has no content, for example Assumptions when the user stated
 ```
 
 ## Gotchas
+
+- "Vanilla does it" does not justify a feature. Vanilla also breaks the principles, for example the debug screen shows coordinates. If the user defends a design with a vanilla feature that conflicts with a principle, keep the conflict in the check and say that the vanilla feature has the same problem.
 
 - The source puts mods outside its scope. Do not tell the user that a mod "violates" Minecraft. Say that the feature differs from vanilla, and ask if the difference is intentional.
 - Experience levels are not RPG levels. Do not use XP as proof that Minecraft has character progression.

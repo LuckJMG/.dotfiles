@@ -1,6 +1,6 @@
 # Vanilla precedents by design problem
 
-Use these precedents as models for alternatives. Each entry is a vanilla feature that solves the problem in the heading. Mojang changes details between versions. If the user targets an old version, make sure that the feature exists in that version. The facts match the Minecraft Wiki, Java Edition, in December 2026. Entries marked "(source)" come from the design booklet of the Minecraft team, not from the wiki.
+Use these precedents as models for alternatives. Each entry is a vanilla feature that solves the problem in the heading. An entry shows a way to follow a principle. It does not replace the principle: if an entry conflicts with a principle in the skill for the feature at hand, follow the principle. Mojang changes details between versions. If the user targets an old version, make sure that the feature exists in that version. The facts match the Minecraft Wiki, Java Edition, in December 2026. Entries marked "(source)" come from the design booklet of the Minecraft team, not from the wiki.
 
 ## Show information without a HUD
 
