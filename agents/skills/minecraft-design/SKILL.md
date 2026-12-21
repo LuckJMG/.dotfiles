@@ -1,6 +1,6 @@
 ---
 name: minecraft-design
-description: Design, critique, or rework Minecraft mod features, add-ons, data packs, and spin-off ideas so that they follow the game design philosophy of vanilla Minecraft. Use when the user pitches or plans a new block, item, mob, biome, structure, dimension, mechanic, boss, progression, or UI for Minecraft, asks if an idea "feels like Minecraft" or "feels vanilla", wants a vanilla-style or "Vanilla+" mod, or asks why Mojang made a design choice, even if the user does not say "design". Do not use it for the code of a mod loader (Fabric, Forge, NeoForge) or for build, texture, or command questions without a design decision.
+description: Design, critique, or rework Minecraft mod features, add-ons, data packs, and spin-off ideas so that they follow the game design philosophy of vanilla Minecraft. Use when the user pitches or plans a new block, item, mob, biome, structure, dimension, mechanic, boss, progression, or UI for Minecraft, asks if an idea "feels like Minecraft" or "feels vanilla", plans compatibility with other mods, wants a vanilla-style or "Vanilla+" mod, or asks why Mojang made a design choice, even if the user does not say "design". Do not use it for the code of a mod loader (Fabric, Forge, NeoForge) or for build, texture, or command questions without a design decision.
 metadata:
   sources: "Jens Bergensten, Minecraft Game Design (Mojang internal booklet, first edition 2019); Minecraft Wiki, https://minecraft.wiki (Java Edition, checked December 2026)"
   version: "1.0"
@@ -113,6 +113,13 @@ Use the template in the "Output template" section.
 - Allow some fun. Silly details are welcome (the frowny face of the observer). The characters take them seriously.
 - Keep the look simple. Use blocky models and low-resolution textures, and find personality in small details: crossed eyes of pigs, bushy brows of illagers.
 
+### Performance and compatibility
+
+These two principles do not come from the source. They cover the conditions of a mod: it runs on the hardware of many players, and next to other mods.
+
+- Design for low cost. Most players must be able to run the mod, also on modest hardware, and the costs of all installed mods add up. Prefer a design that reacts to an event (a block placed, a crop grown, a player action) over one that checks every tick. Limit each radius, the number of entities, and the number of blocks that update over time. Flag a design whose cost grows with the size of the world or with the number of placed blocks, for example a block that scans a 9x9 area every minute.
+- Integrate with the mods that players install next to it. Players rarely run one mod alone. Make the new blocks and items reachable through shared tags (data labels that group blocks or items), not fixed lists, so that other mods can use them and they can use other mods. Also design ready, optional integrations with popular community mods where the link makes sense, for example a new crop in the recipes of a cooking mod, or a new ore in the processing of a tech mod. Each integration loads only when the other mod is present, and the mod works alone. Add an integration only when it makes sense in both mods, not to raise a count. If you are not sure that a mod exists or how it works, write "(unverified)" after its name.
+
 ## Output template
 
 Omit a section that has no content, for example Assumptions when the user stated the intent, or Changes when nothing conflicts. Do not write "None".
@@ -136,6 +143,11 @@ Omit a section that has no content, for example Assumptions when the user stated
 
 ## Changes
 1. <Conflict> -> <vanilla-style alternative> (precedent: <vanilla example>)
+
+## Mod integrations
+| Mod | What the integration does | Why it makes sense |
+|---|---|---|
+| <mod name> | <one sentence> | <one sentence> |
 
 ## Intentional breaks
 <Each break with the reason and the value it gives.>
