@@ -115,7 +115,7 @@ Use the template in the "Output template" section.
 
 ### Performance and compatibility
 
-These two principles do not come from the source. They cover the conditions of a mod: it runs on the hardware of many players, and next to other mods.
+These principles cover the conditions of a mod: it runs on the hardware of many players, and next to other mods.
 
 - Design for low cost. Most players must be able to run the mod, also on modest hardware, and the costs of all installed mods add up. Prefer a design that reacts to an event (a block placed, a crop grown, a player action) over one that checks every tick. Limit each radius, the number of entities, and the number of blocks that update over time. Flag a design whose cost grows with the size of the world or with the number of placed blocks, for example a block that scans a 9x9 area every minute.
 - Integrate with the mods that players install next to it. Players rarely run one mod alone. Make the new blocks and items reachable through shared tags (data labels that group blocks or items), not fixed lists, so that other mods can use them and they can use other mods. Also design ready, optional integrations with popular community mods where the link makes sense, for example a new crop in the recipes of a cooking mod, or a new ore in the processing of a tech mod. Each integration loads only when the other mod is present, and the mod works alone. Add an integration only when it makes sense in both mods, not to raise a count. If you are not sure that a mod exists or how it works, write "(unverified)" after its name.
