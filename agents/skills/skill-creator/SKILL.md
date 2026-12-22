@@ -169,6 +169,15 @@ If the project or the user has a convention (in `AGENTS.md` or a link script), f
 
 If the skill comes from a book or an article, record it in `metadata` (for example `metadata.sources`), not in the name. A generic name lets later sources extend the same skill.
 
+Write `sources` as a block string with one source per line, and put the URL in parentheses if there is one. Do not join sources with semicolons, because a long line is hard to read and to diff. If you add a source to a skill that uses one quoted string, convert it to this format:
+
+```yaml
+metadata:
+  sources: |-
+    "Title of the book" by Author (Publisher, 2020)
+    "Title of the article" by Author (https://example.com/article)
+```
+
 ## Gotchas
 
 - The validator rejects unknown top-level frontmatter fields. Put custom data under `metadata`, and give each value as a string, not a list.
