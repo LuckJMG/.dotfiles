@@ -17,7 +17,7 @@ Every line of the body competes with the user's task for attention. Write only w
 
 ## Workflow
 
-Copy this checklist into your task list or plan, and mark each step:
+To make a new skill, copy this checklist into your task list or plan, and mark each step:
 
 - [ ] 1. Get the source material
 - [ ] 2. Set the scope
@@ -29,6 +29,17 @@ Copy this checklist into your task list or plan, and mark each step:
 - [ ] 8. Install
 
 To review or fix an existing skill, read the Gotchas section first. Then run the validator (step 6), and check the skill against the rules of steps 3, 4, and 5. Fix each problem, then test (step 7). Skip the other steps.
+
+To add a source, such as an article or a book, to existing skills, use this checklist instead:
+
+- [ ] 1. Read the full text of the source, and the body of each skill whose scope it touches.
+- [ ] 2. Assign each idea to the one skill whose scope covers it. If no skill covers an idea, tell the user. Do not widen a skill to fit it.
+- [ ] 3. Drop the ideas that the skill already has, and those that the agent follows without help (step 4). A source can add only one line, or nothing.
+- [ ] 4. Search the skill for rules that the new ideas contradict or repeat, also in examples, checklists, and gotchas. Merge the repeated ones. If two rules conflict, narrow each one to the case where it applies, but only if the source or the skill states that case. Do not invent one. Otherwise, ask the user which rule wins. If you cannot ask, keep the existing rule, and leave out the new ideas that depend on the rejected one.
+- [ ] 5. Write the rules in the section where the agent needs them, and update the parts that depend on them: section numbers, links, the review checklist, and the description if the scope grew.
+- [ ] 6. Add the source to `metadata.sources` (step 3), only in the skills that gained or changed a rule from it.
+- [ ] 7. Validate (step 6). If the body passes the size limit, split it (step 5).
+- [ ] 8. Test with a task that needs the new rules (step 7). In the report, tell the user which existing rules you changed and which ideas you left out.
 
 ### 1. Get the source material
 
@@ -94,6 +105,17 @@ Optional fields. Do not add other top-level fields, because the validator reject
 | `compatibility` | Max 500 characters. Only for real requirements: product, system packages, network |
 | `metadata` | Map of string keys to string values, for example `sources`, `author`, `version` |
 | `allowed-tools` | Experimental. Space-separated pre-approved tools, for example `Bash(git:*) Read` |
+
+If the skill comes from a book or an article, record it in `metadata` (for example `metadata.sources`), not in the name. A generic name lets later sources extend the same skill.
+
+Write `sources` as a block string with one source per line, and put the URL in parentheses if there is one. Do not join sources with semicolons, because a long line is hard to read and to diff. If you add a source to a skill that uses one quoted string, convert it to this format:
+
+```yaml
+metadata:
+  sources: |-
+    "Title of the book" by Author (Publisher, 2020)
+    "Title of the article" by Author (https://example.com/article)
+```
 
 ### 4. Write the body
 
@@ -166,17 +188,6 @@ For a deeper loop, use the reference files:
 Put the skill folder where the agent discovers skills. Read the documentation of the agent to find the folder, for example `.agents/skills/<name>/` in a project.
 
 If the project or the user has a convention (in `AGENTS.md` or a link script), follow it. After you install the skill, make sure that the agent lists it.
-
-If the skill comes from a book or an article, record it in `metadata` (for example `metadata.sources`), not in the name. A generic name lets later sources extend the same skill.
-
-Write `sources` as a block string with one source per line, and put the URL in parentheses if there is one. Do not join sources with semicolons, because a long line is hard to read and to diff. If you add a source to a skill that uses one quoted string, convert it to this format:
-
-```yaml
-metadata:
-  sources: |-
-    "Title of the book" by Author (Publisher, 2020)
-    "Title of the article" by Author (https://example.com/article)
-```
 
 ## Gotchas
 
