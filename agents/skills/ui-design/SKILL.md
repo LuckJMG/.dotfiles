@@ -2,7 +2,11 @@
 name: ui-design
 description: Visual design rules for user interfaces. Use when you design, build, style, polish, or review a web page, app screen, component, menu, form, animation, landing page, or dashboard layout in any stack (HTML/CSS, Tailwind, React, Vue, Svelte, Flutter, native), also when the user only says "make it look better", "it looks amateur", "clean up the UI", or "something feels off". Covers hierarchy, spacing and sizing scales, typography, color palettes, depth, images, icons, motion, loading, and finishing touches.
 metadata:
-  sources: '"Refactoring UI" by Adam Wathan and Steve Schoger; "It''s hard to justify Tahoe icons" and "Every Frame Perfect" by Niki Tonsky; "Icons in Menus Everywhere" by Jim Nielsen'
+  sources: |-
+    "Refactoring UI" by Adam Wathan and Steve Schoger
+    "It's hard to justify Tahoe icons" by Niki Tonsky (https://tonsky.me/blog/tahoe-icons/)
+    "Icons in Menus Everywhere" by Jim Nielsen (https://blog.jim-nielsen.com/2025/icons-in-menus/)
+    "Every Frame Perfect" by Niki Tonsky (https://tonsky.me/blog/every-frame-perfect/)
 ---
 
 # UI design
