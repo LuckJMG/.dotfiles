@@ -23,6 +23,8 @@ Before you design or change a feature, list each way that it reaches the user: m
 - The user's situation: busy in another app, in a meeting, in a public place, on a phone, offline.
 - The action: what the user does with it. If the answer is "nothing", the message must be passive or removed.
 
+If the code or the request does not show the importance or the frequency, do not invent it. Treat the message as routine for now, choose its channel by section 2, and tell the user which fact is missing and what it would change. For example: "The data has no severity field, so a security update cannot interrupt."
+
 Then ask whether the message is needed at all. Remove it if the user can learn the same fact from the normal use of the product.
 
 ## 2. Choose the calmest channel that works
@@ -48,6 +50,8 @@ Rules for the choice:
 - An interrupting alert must say what happened and what to do, in one screen, with the action as the default button.
 
 ## 3. Let the user stop each message
+
+These rules apply to levels 3 to 5 of section 2. A passive indicator (levels 1 and 2) needs no stop control, because it does not interrupt. If a background process feeds the indicator, the process still needs its own off or pause control (section 4).
 
 - Give each message an obvious way to stop it: dismiss, snooze, mute this type, or turn off. A button beats a gesture.
 - Give each type of message its own setting. A single switch for all messages makes users who are tired of comments also lose the rare alert that matters.
@@ -102,15 +106,16 @@ If the feature collects new data, or stores, shares, or deletes user data in a n
 
 ## Review a feature
 
-To review an existing feature, answer these questions for it. Each cell that you skip can hide a problem. For a small feature, answer only the rows that apply.
+1. List the messages of the feature (section 1), and compare each one with sections 2 to 4.
+2. Read the table once to find what step 1 missed, such as a missing message or a user who cannot receive one. Add only new problems to the report. Do not write out the answers.
+3. Report each problem with the message, the cause, and the change: the calmer channel, the stop control, or the fallback.
+4. If the user asked for a fix, apply the changes of the report. If the user asked only for a review, stop at the report. If only a number is missing, such as a timeout or a retry limit, choose a reasonable value, put it in a named constant, and report it. If a change needs a product decision, a missing fact, or a screen that the code does not have, leave it out and ask.
 
 | | Context | Alert style | Usage | Edge cases |
 |---|---|---|---|---|
 | User | Who uses it, and with what needs and limits? | How much of the user's focus does it take? | How does the user set it up, and how do they stop each message? | Which users can have trouble: screen reader, no sound, no smartphone, new user? |
 | Environment | Where does it run, and what else competes for attention there? | What can block the message: noise, Do Not Disturb, another app? When is it inappropriate? | What can the user not do there: speak, look, type? | What happens offline, with a dead battery, or with a service down? |
 | Information | What must the user know to use it? | Does the attention match the importance? Which calmer channel can carry it? | What does the user do with the information? | What happens if the information is wrong or missing? How does the feature ask for help, and what is its plain fallback? |
-
-Report each problem with the message, the cell, and the change: the calmer channel, the stop control, or the fallback.
 
 ## Example
 
