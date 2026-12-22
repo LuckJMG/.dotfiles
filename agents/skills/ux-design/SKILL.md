@@ -2,7 +2,7 @@
 name: ux-design
 description: Design or review how software behaves toward the user's attention, so that it informs without interrupting. Use when you add, change, or review a feature that notifies, alerts, shows status or progress, plays a sound, sends email or push messages, runs in the background, automates a decision, fails or goes offline, or collects user data, in web, mobile, desktop, or CLI software. Also use when the user says "too many notifications", "the app is annoying", "users miss the alert", "how do we tell the user", "make it less intrusive", or asks about error states, defaults, or privacy settings. Covers the choice of channel, frequency, stop controls, failure modes, minimal features, automation, persuasion, and privacy.
 metadata:
-  sources: '"Calm Technology" by Amber Case (O''Reilly, 2015)'
+  sources: '"Calm Technology" by Amber Case (O''Reilly, 2015); "Every Frame Perfect" by Niki Tonsky'
 ---
 
 # UX design
@@ -39,6 +39,7 @@ Rules for the choice:
 - An important message uses two channels at once, for example a badge plus a push, so that one failed channel does not lose it. Make one of them a status indicator inside the product, because the user cannot mute it and it needs no permission.
 - Group frequent, low-importance messages into one digest instead of one message each.
 - A positive state is information. Show "saved", "sent", "all systems normal" quietly, so that the user can stop checking.
+- All places that show one state must agree at each moment. If a badge says "1 update available", the settings page must not say "Checking for updates…". Read the state from one source, because a contradiction makes the user distrust both messages.
 - Describe the state in the fewest bits that work: done or not, or green, yellow, red. Link to the details for the users who want them.
 - Prefer a symbol, a color, or a tone over text, and text over speech. Voice and long text take the user's full attention and fail in noise or in another language. Use speech only when the user cannot look, such as turn-by-turn directions.
 - Escalate only if the user ignores a message that still matters: tone, then notification, then alert.
