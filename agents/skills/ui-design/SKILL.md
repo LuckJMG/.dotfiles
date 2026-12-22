@@ -1,8 +1,8 @@
 ---
 name: ui-design
-description: Visual design rules for user interfaces. Use when you design, build, style, polish, or review a web page, app screen, component, form, landing page, or dashboard layout in any stack (HTML/CSS, Tailwind, React, Vue, Svelte, Flutter, native), also when the user only says "make it look better", "it looks amateur", "clean up the UI", or "something feels off". Covers hierarchy, spacing and sizing scales, typography, color palettes, depth, images, and finishing touches.
+description: Visual design rules for user interfaces. Use when you design, build, style, polish, or review a web page, app screen, component, menu, form, animation, landing page, or dashboard layout in any stack (HTML/CSS, Tailwind, React, Vue, Svelte, Flutter, native), also when the user only says "make it look better", "it looks amateur", "clean up the UI", or "something feels off". Covers hierarchy, spacing and sizing scales, typography, color palettes, depth, images, icons, motion, loading, and finishing touches.
 metadata:
-  sources: '"Refactoring UI" by Adam Wathan and Steve Schoger'
+  sources: '"Refactoring UI" by Adam Wathan and Steve Schoger; "It''s hard to justify Tahoe icons" and "Every Frame Perfect" by Niki Tonsky; "Icons in Menus Everywhere" by Jim Nielsen'
 ---
 
 # UI design
@@ -121,19 +121,52 @@ If all elements compete for attention, the interface looks noisy. Hierarchy is t
 ## 7. Images
 
 - To put text on a photo, reduce the dynamics of the image: a semi-transparent overlay (black for light text, white for dark text), lower image contrast, a colorized image (lower contrast, desaturate, solid fill with `multiply`), or a text shadow with a large blur and no offset.
-- Do not scale up icons drawn for 16–24px, because they look chunky. Put a small icon inside a colored shape.
 - Do not scale down a full screenshot, because the text becomes unreadable. Take it at a smaller screen size, use a partial screenshot, or draw a simplified version of the interface.
 - Do not scale down a large logo for a favicon. Redraw a simple version at the target size.
 - Show user-uploaded images in fixed containers and crop them (`object-fit: cover`). If an image bleeds into a similar background, use a subtle inner box shadow or a semi-transparent inner border, not a solid border.
 
-## 8. Finishing touches
+## 8. Icons
 
-- Supercharge the defaults: icons in place of bullets, large colored quote marks on testimonials, custom link styles, brand-colored selected states on checkboxes and radio buttons.
+An icon must help the user find an item faster or understand it faster. If it does neither, leave it out. An icon that only fills a space adds something to parse.
+
+- The default for a menu item, a list row, or a button with a text label is no icon. Do not give an icon to each item of a menu, because an icon stands out only when its neighbors have none.
+- Add an icon in these cases:
+  - The item is one of the few that users look for most, such as Save or Share in a long menu.
+  - A picture explains the result faster than words, such as window positions, text alignment, or layout options. In that case, all options of the group can have one.
+- Use a metaphor that users already know: a common object (trash can for Delete), a widely used symbol, or a simple diagram of the result. Test it: hide the label and ask what the icon means. If the answer is not clear, use no icon. Many verbs, such as Open, have no good metaphor.
+- Use one icon for one action in the whole product. The toolbar, the menu, and the context menu show the same icon for the same action. Do not use one icon for two different actions.
+- Do not make two meanings depend on a small difference, such as stroke width, fill, an arrow angle, or a folded corner. Users read such variants as the same icon.
+- Use the same metaphor for opposite actions, such as Undo and Redo, or Show and Hide. Do not mirror the icons of actions that are not opposites.
+- Do not build a sentence from two symbols, such as a user plus a checkmark for "verify the user".
+- Do not use letters as an icon next to a label, such as "Abc" or a "B" beside "Bold". In a menu, style the label itself: a bold "Bold", an italic "Italic".
+- Do not use symbols that the interface already uses for something else: a submenu arrow, an ellipsis, a keyboard shortcut symbol, a checkmark, or password dots.
+- For a menu item that turns a state on or off, use a checkmark for "on" and nothing for "off", with a fixed label. Do not add a second icon. If the label changes instead, such as Check and Uncheck, the icon must match the label.
+- An icon-only button is for a widely known symbol. Give it a tooltip and an accessible name. If the symbol fails the hidden-label test, show the label.
+- Keep the labels of a menu on one left edge, so that the user can scan the first letters. If only some items have an icon or a checkmark, reserve the same column for all items.
+- At 12–16px, use simple shapes with no inner detail. Render the icon at a size of its pixel grid, for example a 16px icon at 16px or 32px, because other sizes blur.
+- Do not scale up icons drawn for 16–24px, because they look chunky. Put a small icon inside a colored shape.
+
+## 9. Motion and loading
+
+Each frame must be explainable: if someone takes a screenshot at any moment, you can say what it shows and why. Users cannot see the code, so they judge its quality by the interface, also between two states.
+
+- Show no blank or white flash between screens. Set the background color of the theme before the first paint, or keep the old screen until the new one is ready.
+- Do not show half-loaded content. For each region, such as a list or an image, show a placeholder, then the complete region at once. Independent regions can finish at different times.
+- Do not let the layout move while content loads. Reserve the final size: `width` and `height` or `aspect-ratio` on media, a fixed height for late banners, and a placeholder with the size of the content.
+- Do not let two parts of the screen contradict each other, such as "All synced" next to "Syncing…". Take both from the same state.
+- Animate all parts of one change together, with the same start, duration, and easing. If a border animates, the picture inside it must not jump. If placeholder text moves, the cursor must move with it.
+- Move an element that exists in both states directly from its old place to its new place. Do not fade out one copy while another copy appears in a different place.
+- Do not animate something that did not change, because the motion tells the user that it did. If an animation does not explain a change, remove it.
+- Test the middle, not only the start and the end. Pause or slow the animation (on the web, pause the items of `document.getAnimations()` and set `currentTime`), take screenshots at about 25%, 50%, and 75%, and explain each one. Also reverse the animation before it ends, and load the page on a slow network. If you cannot run the interface, read the code for each property that changes, and make sure that no property changes without the others.
+
+## 10. Finishing touches
+
+- Supercharge the defaults: one meaningful icon in place of the bullets of a short feature list, large colored quote marks on testimonials, custom link styles, brand-colored selected states on checkboxes and radio buttons.
 - Add a colored accent border on the top of a card, an active nav item, the side of an alert, under a headline, or across the top of the layout.
 - Decorate a background: a different color for a panel or section, a gradient of two hues not more than about 30° apart, or a subtle pattern or shape. Keep the contrast low.
 - Design the empty state of a feature that depends on user content, because it is the first screen that a new user sees. Add an image and a prominent call to action. Hide tabs and filters that do nothing without content.
 - Use fewer borders. Separate elements with a box shadow, two different background colors, or more space.
-- Question the default shape of a component. A dropdown can have sections, columns, and icons. A table can combine related columns that do not need sorting. Important radio buttons can become selectable cards.
+- Question the default shape of a component. A dropdown can have sections and columns. A table can combine related columns that do not need sorting. Important radio buttons can become selectable cards.
 
 ## Review checklist
 
@@ -151,11 +184,14 @@ Check each item. For each problem, read the section in parentheses for the fix.
 10. Does each color have a fixed shade scale? (section 5)
 11. Does text meet WCAG contrast? Does any meaning depend on color alone? (section 5)
 12. Do shadows match the elevation of each element? Is the border radius consistent? (sections 1, 6)
-13. Are there too many borders? (section 8)
-14. Are icons, screenshots, and logos shown at their intended size? (section 7)
-15. Is the empty state designed? (section 8)
+13. Are there too many borders? (section 10)
+14. Are icons, screenshots, and logos shown at their intended size? (sections 7, 8)
+15. Is the empty state designed? (section 10)
+16. Does each icon help the user find or understand its item? Does each one keep one meaning in the whole product? (section 8)
+17. Do the labels of each menu share one left edge? (section 8)
+18. Is each frame explainable between two states and during loading: no flash, no layout shift, no part out of sync? (section 9)
 
 ## Gotchas
 
-- When you polish or review an existing interface, keep its content and features. Do not add buttons, links, badges, copy, or steps, such as a confirmation dialog, that the user did not ask for. The design must not show functionality that nobody built.
+- When you polish or review an existing interface, keep its content and features. Do not add buttons, links, badges, copy, or steps, such as a confirmation dialog, that the user did not ask for. The design must not show functionality that nobody built. Two corrections are permitted: remove an icon that does not help, and make contradictory status texts agree if the code shows which one is true. Report both. If the code does not show the true state, or the purpose of an unlabeled icon, do not guess. Leave it and ask the user.
 - "Use fewer borders" applies to separation between containers. Inputs and outline buttons keep their border or inset style.
